@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🤖 Path Planning Visualizer</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>🤖 Path Planning Visualizer</h1>
+            <p>Experience the Intelligence Behind Robotic Navigation</p>
+        </header>
+
+        <!-- Instructions Section -->
+        <section class="instructions-section">
+            <div class="instructions-container">
+                <h2>How to Use</h2>
+                <div class="instructions-grid">
+                    <div class="instruction-item">
+                        <div class="instruction-icon">🎯</div>
+                        <div class="instruction-text">
+                            <h3>1. Place Start & Goal</h3>
+                            <p>Click on any free cell to place the start node (🟩), then click another cell for the goal (🟨)</p>
+                        </div>
+                    </div>
+                    <div class="instruction-item">
+                        <div class="instruction-icon">🚧</div>
+                        <div class="instruction-text">
+                            <h3>2. Add Obstacles</h3>
+                            <p>Click or drag on cells to create obstacles (🟥) that the robot must avoid</p>
+                        </div>
+                    </div>
+                    <div class="instruction-item">
+                        <div class="instruction-icon">⚡</div>
+                        <div class="instruction-text">
+                            <h3>3. Choose Algorithm</h3>
+                            <p>Select from 7 different pathfinding algorithms and watch them work!</p>
+                        </div>
+                    </div>
+                    <div class="instruction-item">
+                        <div class="instruction-icon">🚀</div>
+                        <div class="instruction-text">
+                            <h3>4. Start Visualization</h3>
+                            <p>Click "Start Visualization" to see the algorithm find the optimal path</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="keyboard-shortcuts">
+                    <h4>Keyboard Shortcuts</h4>
+                    <div class="shortcuts">
+                        <span><kbd>S</kbd> Start</span>
+                        <span><kbd>G</kbd> Goal</span>
+                        <span><kbd>O</kbd> Obstacle</span>
+                        <span><kbd>Space</kbd> Run</span>
+                        <span><kbd>R</kbd> Reset</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Control Panel -->
+            <aside class="control-panel">
+                <div class="control-section">
+                    <h3>Algorithm Selection</h3>
+                    <select id="algorithm-select" class="dropdown">
+                        <option value="bfs">Breadth-First Search (BFS)</option>
+                        <option value="dfs">Depth-First Search (DFS)</option>
+                        <option value="dls">Depth-Limited Search (DLS)</option>
+                        <option value="dfid">Depth-First Iterative Deepening (DFID)</option>
+                        <option value="greedy">Greedy Best-First Search</option>
+                        <option value="astar">A* Search</option>
+                        <option value="sma">Memory Bounded Heuristic Search (SMA*)</option>
+                    </select>
+                    <button id="algorithm-info-btn" class="btn btn-info">📚 Learn About Algorithms</button>
+                </div>
+
+                <div class="control-section">
+                    <h3>Grid Controls</h3>
+                    <div class="button-group">
+                        <button id="start-btn" class="btn btn-primary">🚀 Start Visualization</button>
+                        <button id="reset-btn" class="btn btn-secondary">🔄 Reset Grid</button>
+                        <button id="clear-path-btn" class="btn btn-secondary">🧹 Clear Path</button>
+                    </div>
+                </div>
+
+                <div class="control-section">
+                    <h3>Grid Settings</h3>
+                    <div class="setting-item">
+                        <label for="grid-size">Grid Size:</label>
+                        <select id="grid-size" class="dropdown">
+                            <option value="5">5x5</option>
+                            <option value="10">10x10</option>
+                            <option value="15">15x15</option>
+                            <option value="20" selected>20x20</option>
+                            <option value="25">25x25</option>
+                            <option value="30">30x30</option>
+                        </select>
+                    </div>
+                    <div class="setting-item">
+                        <label for="speed-slider">Animation Speed:</label>
+                        <input type="range" id="speed-slider" min="1" max="10" value="5" class="slider">
+                        <span id="speed-value">5</span>
+                    </div>
+                </div>
+
+
+            </aside>
+
+            <!-- Grid Container -->
+            <section class="grid-container">
+                <div class="grid-wrapper">
+                    <div id="grid" class="grid"></div>
+                    <div id="robot" class="robot">🤖</div>
+                </div>
+            </section>
+
+            <!-- Metrics Panel -->
+            <aside class="metrics-panel">
+                <h3>Algorithm Metrics</h3>
+                <div id="metrics" class="metrics">
+                    <div class="metric-item">
+                        <span class="metric-label">Algorithm:</span>
+                        <span id="metric-algorithm" class="metric-value">-</span>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-label">Nodes Explored:</span>
+                        <span id="metric-explored" class="metric-value">-</span>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-label">Path Length:</span>
+                        <span id="metric-path-length" class="metric-value">-</span>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-label">Execution Time:</span>
+                        <span id="metric-time" class="metric-value">-</span>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-label">Memory Used:</span>
+                        <span id="metric-memory" class="metric-value">-</span>
+                    </div>
+                </div>
+            </aside>
+        </main>
+
+        <!-- Algorithm Info Modal -->
+        <div id="algorithm-modal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h2>📚 Algorithm Information</h2>
+                <div class="algorithm-info">
+                    <div class="algorithm-card" data-algorithm="bfs">
+                        <h3>Breadth-First Search (BFS)</h3>
+                        <div class="algorithm-details">
+                            <p><strong>Overview:</strong> Explores all nodes at the current depth level before moving to the next level.</p>
+                            <p><strong>How it works:</strong> Uses a queue to process nodes level by level, ensuring shortest path in unweighted graphs.</p>
+                            <p><strong>Use case:</strong> Perfect for finding shortest paths when all moves have equal cost.</p>
+                            <p><strong>Limitation:</strong> Can be memory intensive for large search spaces.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="algorithm-card" data-algorithm="dfs">
+                        <h3>Depth-First Search (DFS)</h3>
+                        <div class="algorithm-details">
+                            <p><strong>Overview:</strong> Explores as far as possible along each branch before backtracking.</p>
+                            <p><strong>How it works:</strong> Uses a stack to go deep into one path before exploring others.</p>
+                            <p><strong>Use case:</strong> Memory efficient for exploring large spaces, good for maze solving.</p>
+                            <p><strong>Limitation:</strong> May not find the shortest path, can get stuck in deep branches.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="algorithm-card" data-algorithm="dls">
+                        <h3>Depth-Limited Search (DLS)</h3>
+                        <div class="algorithm-details">
+                            <p><strong>Overview:</strong> DFS with a depth limit to prevent infinite exploration.</p>
+                            <p><strong>How it works:</strong> Stops exploring when reaching a specified depth limit.</p>
+                            <p><strong>Use case:</strong> Useful when you know the solution is within a certain depth.</p>
+                            <p><strong>Limitation:</strong> May miss solutions beyond the depth limit.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="algorithm-card" data-algorithm="dfid">
+                        <h3>Depth-First Iterative Deepening (DFID)</h3>
+                        <div class="algorithm-details">
+                            <p><strong>Overview:</strong> Combines benefits of BFS and DFS by running DFS with increasing depth limits.</p>
+                            <p><strong>How it works:</strong> Repeatedly runs DFS with depth limits 0, 1, 2, etc.</p>
+                            <p><strong>Use case:</strong> Optimal and memory efficient - best of both worlds.</p>
+                            <p><strong>Limitation:</strong> May be slower than pure BFS due to repeated work.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="algorithm-card" data-algorithm="greedy">
+                        <h3>Greedy Best-First Search</h3>
+                        <div class="algorithm-details">
+                            <p><strong>Overview:</strong> Always expands the node that appears closest to the goal using heuristic.</p>
+                            <p><strong>How it works:</strong> Uses Manhattan distance to prioritize nodes closer to goal.</p>
+                            <p><strong>Use case:</strong> Fast and efficient when you need quick solutions.</p>
+                            <p><strong>Limitation:</strong> Not optimal, can get trapped in local minima.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="algorithm-card" data-algorithm="astar">
+                        <h3>A* Search</h3>
+                        <div class="algorithm-details">
+                            <p><strong>Overview:</strong> Combines cost from start (g) and heuristic to goal (h) for optimal pathfinding.</p>
+                            <p><strong>How it works:</strong> f(n) = g(n) + h(n), where g is actual cost and h is heuristic estimate.</p>
+                            <p><strong>Use case:</strong> Most popular algorithm - optimal when heuristic is admissible.</p>
+                            <p><strong>Limitation:</strong> Requires good heuristic function for optimal performance.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="algorithm-card" data-algorithm="sma">
+                        <h3>Memory Bounded Heuristic Search (SMA*)</h3>
+                        <div class="algorithm-details">
+                            <p><strong>Overview:</strong> Memory-bounded version of A* that limits stored nodes.</p>
+                            <p><strong>How it works:</strong> Removes worst nodes when memory limit is reached.</p>
+                            <p><strong>Use case:</strong> Good for memory-constrained environments and large problems.</p>
+                            <p><strong>Limitation:</strong> May not be optimal due to memory constraints.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="utils.js"></script>
+    <script src="algorithms.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+{
+  "routes": [
+    { "route": "/", "serve": "/index.html" },
+    { "route": "/index.html", "serve": "/index.html" },
+    { "route": "/quick-test", "serve": "/quick-test.html" },
+    { "route": "/verify", "serve": "/verify.html" },
+    { "route": "/test", "serve": "/test.html" },
+    { "route": "/*", "serve": "/index.html" }
+  ],
+  "mimeTypes": {
+    ".css": "text/css",
+    ".js": "application/javascript",
+    ".json": "application/json",
+    ".png": "image/png",
+    ".svg": "image/svg+xml",
+    ".html": "text/html"
+  },
+  "globalHeaders": {
+    "Cache-Control": "public, max-age=3600",
+    "X-Content-Type-Options": "nosniff",
+    "Referrer-Policy": "no-referrer-when-downgrade"
+  }
+}

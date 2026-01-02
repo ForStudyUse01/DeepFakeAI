@@ -1,0 +1,189 @@
+<mxfile host="app.diagrams.net" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36" version="28.2.5" pages="2">
+  <diagram name="Page-1" id="UMUUlVuvmsUjUA6-QyWf">
+    <mxGraphModel dx="3350" dy="947" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="wqzarMofFXXGZkENNt05-62" value="CAP THEOREM&#xa;(Brewer&#39;s Theorem)" style="rounded=1;arcSize=20;strokeWidth=2" vertex="1" parent="1">
+          <mxGeometry x="652" y="385" width="180" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="wqzarMofFXXGZkENNt05-63" value="Core Principle" style="rounded=1;arcSize=20;strokeWidth=2" vertex="1" parent="1">
+          <mxGeometry x="493" y="474" width="141" height="47" as="geometry" />
+        </mxCell>
+        <mxCell id="wqzarMofFXXGZkENNt05-64" value="A distributed system can only&#xa;simultaneously guarantee TWO of&#xa;the three properties during a&#xa;network partition." style="rounded=1;arcSize=20;strokeWidth=2" vertex="1" parent="1">
+          <mxGeometry x="189" y="505" width="257" height="85" as="geometry" />
+        </mxCell>
+        <mxCell id="wqzarMofFXXGZkENNt05-66" value="THE THREE GUARANTEES" style="rounded=1;arcSize=20;strokeWidth=2" vertex="1" parent="1">
+          <mxGeometry x="516" y="296" width="219" height="47" as="geometry" />
+        </mxCell>
+        <mxCell id="wqzarMofFXXGZkENNt05-67" value="C: CONSISTENCY" style="rounded=1;arcSize=20;strokeWidth=2" vertex="1" parent="1">
+          <mxGeometry x="303" y="340" width="158" height="47" as="geometry" />
+        </mxCell>
+        <mxCell id="wqzarMofFXXGZkENNt05-68" value="Every read operation receives the&#xa;most recent write or an error.&#xa;All nodes see the same data at the same time." style="rounded=1;arcSize=20;strokeWidth=2" vertex="1" parent="1">
+          <mxGeometry x="-1" y="270" width="260" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="wqzarMofFXXGZkENNt05-69" value="A: AVAILABILITY" style="rounded=1;arcSize=20;strokeWidth=2" vertex="1" parent="1">
+          <mxGeometry x="620" y="205" width="152" height="47" as="geometry" />
+        </mxCell>
+        <mxCell id="wqzarMofFXXGZkENNt05-70" value="Every request receives a (non-error)&#xa;response, without the guarantee that&#xa;it contains the most recent write." style="rounded=1;arcSize=20;strokeWidth=2" vertex="1" parent="1">
+          <mxGeometry x="639" y="40" width="230" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="wqzarMofFXXGZkENNt05-71" value="P: PARTITION TOLERANCE" style="rounded=1;arcSize=20;strokeWidth=2" vertex="1" parent="1">
+          <mxGeometry x="349" y="228" width="221" height="47" as="geometry" />
+        </mxCell>
+        <mxCell id="wqzarMofFXXGZkENNt05-72" value="The system continues to operate&#xa;despite an arbitrary number of messages&#xa;being dropped between nodes." style="rounded=1;arcSize=20;strokeWidth=2" vertex="1" parent="1">
+          <mxGeometry x="279" y="40" width="249" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="wqzarMofFXXGZkENNt05-74" value="THE TRADE-OFFS &amp; SYSTEM TYPES" style="rounded=1;arcSize=20;strokeWidth=2" vertex="1" parent="1">
+          <mxGeometry x="922" y="436" width="237" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="wqzarMofFXXGZkENNt05-75" value="CP SYSTEMS" style="rounded=1;arcSize=20;strokeWidth=2" vertex="1" parent="1">
+          <mxGeometry x="1098" y="324" width="125" height="47" as="geometry" />
+        </mxCell>
+        <mxCell id="wqzarMofFXXGZkENNt05-76" value="Chooses: Consistency + Partition Tolerance" style="rounded=1;arcSize=20;strokeWidth=2" vertex="1" parent="1">
+          <mxGeometry x="832" y="284" width="247" height="31" as="geometry" />
+        </mxCell>
+        <mxCell id="wqzarMofFXXGZkENNt05-77" value="Sacrifices: Availability" style="rounded=1;arcSize=20;strokeWidth=2" vertex="1" parent="1">
+          <mxGeometry x="856" y="370" width="199" height="47" as="geometry" />
+        </mxCell>
+        <mxCell id="wqzarMofFXXGZkENNt05-78" value="Behavior: During a partition, the system&#xa;will return an error or time out to avoid&#xa;returning inconsistent data." style="rounded=1;arcSize=20;strokeWidth=2" vertex="1" parent="1">
+          <mxGeometry x="949" y="50" width="237" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="wqzarMofFXXGZkENNt05-79" value="Use Cases: Financial services, e-commerce carts" style="rounded=1;arcSize=20;strokeWidth=2" vertex="1" parent="1">
+          <mxGeometry x="1223" y="231" width="296" height="49" as="geometry" />
+        </mxCell>
+        <mxCell id="wqzarMofFXXGZkENNt05-80" value="Examples: MongoDB, Redis, HBase" style="rounded=1;arcSize=20;strokeWidth=2" vertex="1" parent="1">
+          <mxGeometry x="1339" y="315" width="236" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="wqzarMofFXXGZkENNt05-81" value="AP SYSTEMS" style="rounded=1;arcSize=20;strokeWidth=2" vertex="1" parent="1">
+          <mxGeometry x="1252" y="503" width="125" height="47" as="geometry" />
+        </mxCell>
+        <mxCell id="wqzarMofFXXGZkENNt05-82" value="Chooses: Availability + Partition Tolerance" style="rounded=1;arcSize=20;strokeWidth=2" vertex="1" parent="1">
+          <mxGeometry x="1169" y="394" width="250" height="47" as="geometry" />
+        </mxCell>
+        <mxCell id="wqzarMofFXXGZkENNt05-83" value="Sacrifices: Consistency" style="rounded=1;arcSize=20;strokeWidth=2" vertex="1" parent="1">
+          <mxGeometry x="1009" y="527" width="204" height="47" as="geometry" />
+        </mxCell>
+        <mxCell id="wqzarMofFXXGZkENNt05-84" value="Behavior: The system stays online but may return&#xa;stale data. Prefers &#39;Eventual Consistency&#39;." style="rounded=1;arcSize=20;strokeWidth=2" vertex="1" parent="1">
+          <mxGeometry x="1329" y="640" width="273" height="67" as="geometry" />
+        </mxCell>
+        <mxCell id="wqzarMofFXXGZkENNt05-85" value="Use Cases: Social media feeds, content delivery" style="rounded=1;arcSize=20;strokeWidth=2" vertex="1" parent="1">
+          <mxGeometry x="1428" y="417" width="272" height="53" as="geometry" />
+        </mxCell>
+        <mxCell id="wqzarMofFXXGZkENNt05-86" value="Examples: Cassandra, DynamoDB, CouchDB" style="rounded=1;arcSize=20;strokeWidth=2" vertex="1" parent="1">
+          <mxGeometry x="1439" y="520" width="250" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="wqzarMofFXXGZkENNt05-87" value="CA SYSTEMS" style="rounded=1;arcSize=20;strokeWidth=2" vertex="1" parent="1">
+          <mxGeometry x="862" y="565" width="125" height="47" as="geometry" />
+        </mxCell>
+        <mxCell id="wqzarMofFXXGZkENNt05-88" value="Chooses: Consistency + Availability" style="rounded=1;arcSize=20;strokeWidth=2" vertex="1" parent="1">
+          <mxGeometry x="1059" y="605" width="205" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="wqzarMofFXXGZkENNt05-89" value="Sacrifices: Partition Tolerance" style="rounded=1;arcSize=20;strokeWidth=2" vertex="1" parent="1">
+          <mxGeometry x="651" y="670" width="181" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="wqzarMofFXXGZkENNt05-90" value="Behavior: Cannot handle network partitions.&#xa;Mostly applies to single-node (monolithic)&#xa;databases where partitions aren&#39;t a concern." style="rounded=1;arcSize=20;strokeWidth=2" vertex="1" parent="1">
+          <mxGeometry x="890" y="707" width="269" height="94" as="geometry" />
+        </mxCell>
+        <mxCell id="wqzarMofFXXGZkENNt05-91" value="Use Cases: Traditional single-site RDBMS" style="rounded=1;arcSize=20;strokeWidth=2" vertex="1" parent="1">
+          <mxGeometry x="665.5" y="482" width="247" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="wqzarMofFXXGZkENNt05-92" value="Examples: Single-Node PostgreSQL/MySQL" style="rounded=1;arcSize=20;strokeWidth=2" vertex="1" parent="1">
+          <mxGeometry x="539" y="555" width="253" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="wqzarMofFXXGZkENNt05-93" style="endArrow=none;rounded=0;" edge="1" parent="1" source="wqzarMofFXXGZkENNt05-62" target="wqzarMofFXXGZkENNt05-63">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="wqzarMofFXXGZkENNt05-95" style="endArrow=none;rounded=0;" edge="1" parent="1" source="wqzarMofFXXGZkENNt05-62" target="wqzarMofFXXGZkENNt05-66">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="wqzarMofFXXGZkENNt05-97" style="endArrow=none;rounded=0;" edge="1" parent="1" source="wqzarMofFXXGZkENNt05-62" target="wqzarMofFXXGZkENNt05-74">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="wqzarMofFXXGZkENNt05-98" style="endArrow=none;rounded=0;" edge="1" parent="1" source="wqzarMofFXXGZkENNt05-63" target="wqzarMofFXXGZkENNt05-64">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="wqzarMofFXXGZkENNt05-99" style="endArrow=none;rounded=0;" edge="1" parent="1" source="wqzarMofFXXGZkENNt05-66" target="wqzarMofFXXGZkENNt05-67">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="wqzarMofFXXGZkENNt05-100" style="endArrow=none;rounded=0;" edge="1" parent="1" source="wqzarMofFXXGZkENNt05-66" target="wqzarMofFXXGZkENNt05-69">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="wqzarMofFXXGZkENNt05-101" style="endArrow=none;rounded=0;" edge="1" parent="1" source="wqzarMofFXXGZkENNt05-66" target="wqzarMofFXXGZkENNt05-71">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="wqzarMofFXXGZkENNt05-102" style="endArrow=none;rounded=0;" edge="1" parent="1" source="wqzarMofFXXGZkENNt05-67" target="wqzarMofFXXGZkENNt05-68">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="wqzarMofFXXGZkENNt05-103" style="endArrow=none;rounded=0;" edge="1" parent="1" source="wqzarMofFXXGZkENNt05-69" target="wqzarMofFXXGZkENNt05-70">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="wqzarMofFXXGZkENNt05-104" style="endArrow=none;rounded=0;" edge="1" parent="1" source="wqzarMofFXXGZkENNt05-71" target="wqzarMofFXXGZkENNt05-72">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="wqzarMofFXXGZkENNt05-105" style="endArrow=none;rounded=0;" edge="1" parent="1" source="wqzarMofFXXGZkENNt05-74" target="wqzarMofFXXGZkENNt05-75">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="wqzarMofFXXGZkENNt05-106" style="endArrow=none;rounded=0;" edge="1" parent="1" source="wqzarMofFXXGZkENNt05-74" target="wqzarMofFXXGZkENNt05-81">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="wqzarMofFXXGZkENNt05-107" style="endArrow=none;rounded=0;" edge="1" parent="1" source="wqzarMofFXXGZkENNt05-74" target="wqzarMofFXXGZkENNt05-87">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="wqzarMofFXXGZkENNt05-108" style="endArrow=none;rounded=0;" edge="1" parent="1" source="wqzarMofFXXGZkENNt05-75" target="wqzarMofFXXGZkENNt05-76">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="wqzarMofFXXGZkENNt05-109" style="endArrow=none;rounded=0;" edge="1" parent="1" source="wqzarMofFXXGZkENNt05-75" target="wqzarMofFXXGZkENNt05-77">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="wqzarMofFXXGZkENNt05-110" style="endArrow=none;rounded=0;" edge="1" parent="1" source="wqzarMofFXXGZkENNt05-75" target="wqzarMofFXXGZkENNt05-78">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="wqzarMofFXXGZkENNt05-111" style="endArrow=none;rounded=0;" edge="1" parent="1" source="wqzarMofFXXGZkENNt05-75" target="wqzarMofFXXGZkENNt05-79">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="wqzarMofFXXGZkENNt05-112" style="endArrow=none;rounded=0;" edge="1" parent="1" source="wqzarMofFXXGZkENNt05-75" target="wqzarMofFXXGZkENNt05-80">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="wqzarMofFXXGZkENNt05-113" style="endArrow=none;rounded=0;" edge="1" parent="1" source="wqzarMofFXXGZkENNt05-81" target="wqzarMofFXXGZkENNt05-82">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="wqzarMofFXXGZkENNt05-114" style="endArrow=none;rounded=0;" edge="1" parent="1" source="wqzarMofFXXGZkENNt05-81" target="wqzarMofFXXGZkENNt05-83">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="wqzarMofFXXGZkENNt05-115" style="endArrow=none;rounded=0;" edge="1" parent="1" source="wqzarMofFXXGZkENNt05-81" target="wqzarMofFXXGZkENNt05-84">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="wqzarMofFXXGZkENNt05-116" style="endArrow=none;rounded=0;" edge="1" parent="1" source="wqzarMofFXXGZkENNt05-81" target="wqzarMofFXXGZkENNt05-85">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="wqzarMofFXXGZkENNt05-117" style="endArrow=none;rounded=0;" edge="1" parent="1" source="wqzarMofFXXGZkENNt05-81" target="wqzarMofFXXGZkENNt05-86">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="wqzarMofFXXGZkENNt05-118" style="endArrow=none;rounded=0;" edge="1" parent="1" source="wqzarMofFXXGZkENNt05-87" target="wqzarMofFXXGZkENNt05-88">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="wqzarMofFXXGZkENNt05-119" style="endArrow=none;rounded=0;" edge="1" parent="1" source="wqzarMofFXXGZkENNt05-87" target="wqzarMofFXXGZkENNt05-89">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="wqzarMofFXXGZkENNt05-120" style="endArrow=none;rounded=0;" edge="1" parent="1" source="wqzarMofFXXGZkENNt05-87" target="wqzarMofFXXGZkENNt05-90">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="wqzarMofFXXGZkENNt05-121" style="endArrow=none;rounded=0;" edge="1" parent="1" source="wqzarMofFXXGZkENNt05-87" target="wqzarMofFXXGZkENNt05-91">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="wqzarMofFXXGZkENNt05-122" style="endArrow=none;rounded=0;" edge="1" parent="1" source="wqzarMofFXXGZkENNt05-87" target="wqzarMofFXXGZkENNt05-92">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="z54JTVSVgJ4mdjTlReo8" name="Page-2">
+    <mxGraphModel dx="1281" dy="534" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

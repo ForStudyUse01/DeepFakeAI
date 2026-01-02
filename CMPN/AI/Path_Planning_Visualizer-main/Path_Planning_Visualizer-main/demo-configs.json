@@ -1,0 +1,63 @@
+{
+  "name": "Path Planning Visualizer Demo",
+  "description": "Sample grid configurations for testing different algorithms",
+  "configurations": [
+    {
+      "name": "Simple Maze",
+      "description": "Basic maze with clear path",
+      "grid": {
+        "size": 15,
+        "start": {"x": 0, "y": 0},
+        "goal": {"x": 14, "y": 14},
+        "obstacles": [
+          {"x": 2, "y": 2}, {"x": 3, "y": 2}, {"x": 4, "y": 2},
+          {"x": 2, "y": 3}, {"x": 4, "y": 3},
+          {"x": 2, "y": 4}, {"x": 3, "y": 4}, {"x": 4, "y": 4},
+          {"x": 7, "y": 7}, {"x": 8, "y": 7}, {"x": 9, "y": 7},
+          {"x": 7, "y": 8}, {"x": 9, "y": 8},
+          {"x": 7, "y": 9}, {"x": 8, "y": 9}, {"x": 9, "y": 9}
+        ]
+      }
+    },
+    {
+      "name": "Complex Maze",
+      "description": "Challenging maze requiring optimal pathfinding",
+      "grid": {
+        "size": 20,
+        "start": {"x": 0, "y": 0},
+        "goal": {"x": 19, "y": 19},
+        "obstacles": [
+          {"x": 5, "y": 5}, {"x": 6, "y": 5}, {"x": 7, "y": 5}, {"x": 8, "y": 5},
+          {"x": 5, "y": 6}, {"x": 8, "y": 6},
+          {"x": 5, "y": 7}, {"x": 8, "y": 7},
+          {"x": 5, "y": 8}, {"x": 6, "y": 8}, {"x": 7, "y": 8}, {"x": 8, "y": 8},
+          {"x": 12, "y": 12}, {"x": 13, "y": 12}, {"x": 14, "y": 12}, {"x": 15, "y": 12},
+          {"x": 12, "y": 13}, {"x": 15, "y": 13},
+          {"x": 12, "y": 14}, {"x": 15, "y": 14},
+          {"x": 12, "y": 15}, {"x": 13, "y": 15}, {"x": 14, "y": 15}, {"x": 15, "y": 15}
+        ]
+      }
+    },
+    {
+      "name": "Algorithm Comparison",
+      "description": "Grid designed to show differences between algorithms",
+      "grid": {
+        "size": 25,
+        "start": {"x": 0, "y": 12},
+        "goal": {"x": 24, "y": 12},
+        "obstacles": [
+          {"x": 10, "y": 10}, {"x": 11, "y": 10}, {"x": 12, "y": 10}, {"x": 13, "y": 10}, {"x": 14, "y": 10},
+          {"x": 10, "y": 11}, {"x": 14, "y": 11},
+          {"x": 10, "y": 12}, {"x": 14, "y": 12},
+          {"x": 10, "y": 13}, {"x": 14, "y": 13},
+          {"x": 10, "y": 14}, {"x": 11, "y": 14}, {"x": 12, "y": 14}, {"x": 13, "y": 14}, {"x": 14, "y": 14}
+        ]
+      }
+    }
+  ],
+  "instructions": {
+    "loading": "To load a configuration, copy the grid object and use: app.importGrid(JSON.stringify(gridObject))",
+    "testing": "Try running different algorithms on the same grid to compare their performance and behavior",
+    "customization": "Modify the obstacles array to create your own custom grids"
+  }
+}
