@@ -1,0 +1,14 @@
+flask
+flask-cors
+pymongo
+python-dotenv
+passlib[bcrypt]
+PyJWT
+qrcode
+Pillow
+gunicorn
+mongomock
+requests
+streamlit
+altair
+
