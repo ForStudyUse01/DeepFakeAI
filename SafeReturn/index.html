@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="SafeReturn is a city-wide lost & found platform connecting citizens, institutions, and police to reunite people with their belongings." />
+    <title>SafeReturn – City-wide Lost & Found</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./assets/css/style.css" />
+    <link rel="icon" type="image/svg+xml" href="./assets/icons/favicon.svg" />
+  </head>
+  <body>
+    <div class="bg-decor" aria-hidden="true"></div>
+    <header class="site-header">
+      <div class="container header-bar">
+        <a class="brand" href="#" aria-label="SafeReturn home">
+          <span class="brand-mark" aria-hidden="true">SR</span>
+          <span class="brand-text">SafeReturn</span>
+        </a>
+
+        <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav" aria-label="Toggle navigation">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <nav id="siteNav" class="site-nav" aria-label="Primary">
+          <ul>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#how">How It Works</a></li>
+            <li><a href="#impact">Impact</a></li>
+            <li><a href="#portals">Login / Signup</a></li>
+          </ul>
+          <a class="btn btn-outline btn-police" href="./login-police.html">Police Dashboard (Login)</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <h1>Find What’s Lost. Return What’s Found.</h1>
+            <p>
+              SafeReturn is a city-wide lost & found system for citizens, students, and
+              commuters. Report lost or found items, leverage AI-powered matching, and
+              complete verified returns with support from police and institutions.
+            </p>
+            <div class="hero-ctas">
+              <a class="btn btn-primary" href="#report-lost">Report Lost Item</a>
+              <a class="btn btn-success" href="#report-found">Report Found Item</a>
+              <a class="btn btn-ghost" href="#police-portal">Police Dashboard (Login)</a>
+            </div>
+            <p class="tagline">Because every lost thing deserves to be found.</p>
+          </div>
+
+          <div class="hero-art" aria-hidden="true">
+            <!-- Inline SVG illustration: city + magnifying glass + location pins -->
+            <svg class="illustration" viewBox="0 0 640 420" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="gradBlue" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#60A5FA"/>
+                  <stop offset="100%" stop-color="#2563EB"/>
+                </linearGradient>
+                <linearGradient id="gradGreen" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#34D399"/>
+                  <stop offset="100%" stop-color="#10B981"/>
+                </linearGradient>
+                <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+                  <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#1F2937" flood-opacity="0.15"/>
+                </filter>
+              </defs>
+
+              <rect x="0" y="280" width="640" height="140" fill="#E5E7EB"/>
+              <!-- Buildings -->
+              <g fill="#CBD5E1">
+                <rect x="40" y="190" width="60" height="130" rx="6"/>
+                <rect x="120" y="160" width="70" height="160" rx="6"/>
+                <rect x="210" y="175" width="85" height="145" rx="6"/>
+                <rect x="320" y="140" width="70" height="180" rx="6"/>
+                <rect x="410" y="190" width="55" height="130" rx="6"/>
+                <rect x="485" y="160" width="80" height="160" rx="6"/>
+              </g>
+
+              <!-- Magnifying glass over the city -->
+              <g filter="url(#softShadow)">
+                <circle cx="290" cy="170" r="85" fill="url(#gradBlue)" opacity="0.18"/>
+                <circle cx="290" cy="170" r="70" fill="#FFFFFF" stroke="#2563EB" stroke-width="3"/>
+                <line x1="350" y1="230" x2="420" y2="300" stroke="#2563EB" stroke-width="10" stroke-linecap="round"/>
+              </g>
+
+              <!-- Location pins -->
+              <g>
+                <path d="M110 230c0-18 14-32 32-32s32 14 32 32c0 24-32 58-32 58s-32-34-32-58z" fill="url(#gradGreen)"/>
+                <circle cx="142" cy="230" r="8" fill="#065F46"/>
+                <path d="M500 210c0-16 13-29 29-29s29 13 29 29c0 22-29 52-29 52s-29-30-29-52z" fill="url(#gradBlue)"/>
+                <circle cx="529" cy="210" r="7" fill="#1E3A8A"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <section id="features" class="section">
+        <div class="container">
+          <h2 class="section-title">Powerful features to reunite items faster</h2>
+          <div class="feature-grid">
+            <article class="feature-card">
+              <div class="icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path fill="currentColor" d="M9 2a7 7 0 0 1 7 7c0 1.61-.55 3.09-1.47 4.26l4.6 4.6-1.41 1.41-4.6-4.6A6.96 6.96 0 0 1 9 16a7 7 0 1 1 0-14m0 2a5 5 0 1 0 0 10 5 5 0 0 0 0-10Z"/></svg>
+              </div>
+              <h3>AI-powered image recognition</h3>
+              <p>Upload photos of items. Our AI helps match lost and found reports across the city.</p>
+            </article>
+            <article class="feature-card">
+              <div class="icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a7 7 0 0 1 7 7c0 5.25-7 13-7 13s-7-7.75-7-13a7 7 0 0 1 7-7m0 4a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"/></svg>
+              </div>
+              <h3>Geolocation reporting</h3>
+              <p>Pin where you lost or found an item to improve discovery and recovery rates.</p>
+            </article>
+            <article class="feature-card">
+              <div class="icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path fill="currentColor" d="M7 2h10a2 2 0 0 1 2 2v16l-7-3-7 3V4a2 2 0 0 1 2-2m1 4v2h8V6H8Z"/></svg>
+              </div>
+              <h3>QR code tagging</h3>
+              <p>Tag your belongings with QR codes to enable quick identification and contact.</p>
+            </article>
+            <article class="feature-card">
+              <div class="icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 1l3 7h7l-5.5 4.5L18 21l-6-3.5L6 21l1.5-8.5L2 8h7z"/></svg>
+              </div>
+              <h3>Verified institutions & police</h3>
+              <p>Integrated with police and institutions to validate ownership and prevent fraud.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="how" class="section alt">
+        <div class="container">
+          <h2 class="section-title">How it works</h2>
+          <div class="steps">
+            <div class="step">
+              <div class="step-num">1</div>
+              <h3>Report lost/found item</h3>
+              <p>Submit a quick form with photos, details, and location.</p>
+            </div>
+            <div class="step">
+              <div class="step-num">2</div>
+              <h3>AI + community matches</h3>
+              <p>Our AI suggests matches while the community helps verify.</p>
+            </div>
+            <div class="step">
+              <div class="step-num">3</div>
+              <h3>Verified return via SafeReturn</h3>
+              <p>Coordinate safe handovers with support from institutions and police.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="impact" class="section">
+        <div class="container">
+          <div class="impact-grid">
+            <div class="impact-copy">
+              <h2 class="section-title">Making a real impact</h2>
+              <p class="stat">90% of lost items go unclaimed. SafeReturn is changing that.</p>
+              <ul class="benefits">
+                <li><strong>Citizens</strong>: Faster recovery, secure returns, peace of mind.</li>
+                <li><strong>Institutions</strong>: Organized intake, fewer disputes, better trust.</li>
+                <li><strong>Police</strong>: Verified claims, reduced workload, improved outcomes.</li>
+              </ul>
+            </div>
+            <div class="impact-card">
+              <h3>At a glance</h3>
+              <div class="kpis">
+                <div class="kpi"><span class="kpi-num">50%+</span><span class="kpi-label">Higher recovery</span></div>
+                <div class="kpi"><span class="kpi-num">24x7</span><span class="kpi-label">Always available</span></div>
+                <div class="kpi"><span class="kpi-num">Zero</span><span class="kpi-label">Listing fees</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="portals" class="section alt">
+        <div class="container">
+          <h2 class="section-title">Login / Signup</h2>
+          <div class="portal-grid">
+            <div class="portal-card">
+              <div class="portal-icon" aria-hidden="true">👤</div>
+              <h3>Users (Citizens)</h3>
+              <p>Report and track your lost or found items securely.</p>
+              <div class="portal-actions">
+                <a class="btn btn-primary" href="./login-user.html">Login</a>
+                <a class="btn btn-ghost" href="./login-user.html#signup">Signup</a>
+              </div>
+            </div>
+            <div class="portal-card">
+              <div class="portal-icon" aria-hidden="true">🏛️</div>
+              <h3>Institutions</h3>
+              <p>Manage on-campus or on-premise lost & found efficiently.</p>
+              <div class="portal-actions">
+                <a class="btn btn-primary" href="./login-institution.html">Login</a>
+                <a class="btn btn-ghost" href="./login-institution.html#signup">Signup</a>
+              </div>
+            </div>
+            <div class="portal-card" id="police-portal">
+              <div class="portal-icon" aria-hidden="true">👮</div>
+              <h3>Police</h3>
+              <p>Access verified claims and assist with secure returns.</p>
+              <div class="portal-actions">
+                <a class="btn btn-primary" href="./login-police.html">Login</a>
+                <a class="btn btn-ghost" href="./login-police.html#signup">Signup</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="user-dashboard" class="section hidden">
+        <div class="container">
+          <h2 class="section-title">Welcome, <span id="dashUserName">User</span></h2>
+          <div class="dash-grid">
+            <div class="dash-card">
+              <h3>Your Details</h3>
+              <p><strong>Role</strong>: Citizen</p>
+              <p><strong>Age</strong>: <span id="dashUserAge">-</span></p>
+              <p><strong>Gender</strong>: <span id="dashUserGender">-</span></p>
+            </div>
+            <div class="dash-card">
+              <h3>Quick Actions</h3>
+              <p>
+                <a class="btn btn-success" href="#report-found">Report Found Item</a>
+                <a class="btn btn-primary" href="#report-lost">Report Lost Item</a>
+              </p>
+            </div>
+          </div>
+          <button id="logoutBtnUser" class="btn btn-ghost" type="button">Logout</button>
+        </div>
+      </section>
+      <section id="institution-dashboard" class="section hidden alt">
+        <div class="container">
+          <h2 class="section-title">Welcome, <span id="dashInstName">Officer</span></h2>
+          <div class="dash-grid">
+            <div class="dash-card">
+              <h3>Your Details</h3>
+              <p><strong>Role</strong>: Institution</p>
+              <p><strong>Age</strong>: <span id="dashInstAge">-</span></p>
+              <p><strong>Gender</strong>: <span id="dashInstGender">-</span></p>
+            </div>
+            <div class="dash-card">
+              <h3>Quick Actions</h3>
+              <p>
+                <a class="btn btn-primary" href="#report-found">Log found items</a>
+                <a class="btn btn-ghost" href="#features">View features</a>
+              </p>
+            </div>
+          </div>
+          <button id="logoutBtnInst" class="btn btn-ghost" type="button">Logout</button>
+        </div>
+      </section>
+      <section id="police-dashboard" class="section hidden">
+        <div class="container">
+          <h2 class="section-title">Welcome, <span id="dashPoliceName">Officer</span></h2>
+          <div class="dash-grid">
+            <div class="dash-card">
+              <h3>Your Details</h3>
+              <p><strong>Role</strong>: Police</p>
+              <p><strong>Age</strong>: <span id="dashPoliceAge">-</span></p>
+              <p><strong>Gender</strong>: <span id="dashPoliceGender">-</span></p>
+            </div>
+            <div class="dash-card">
+              <h3>Quick Actions</h3>
+              <p>
+                <a class="btn btn-primary" href="#features">Review verification flow</a>
+                <a class="btn btn-ghost" href="#impact">See impact</a>
+              </p>
+            </div>
+          </div>
+          <button id="logoutBtnPolice" class="btn btn-ghost" type="button">Logout</button>
+        </div>
+      </section>
+      <section id="report-lost" class="section">
+        <div class="container">
+          <h2 class="section-title">Report Lost Item</h2>
+          <form class="form-card" action="#" method="get">
+            <div class="form-grid">
+              <label class="form-field">
+                <span class="form-label">Item name</span>
+                <input class="form-input" type="text" name="item_name" placeholder="e.g., Black Backpack" required />
+              </label>
+              <label class="form-field">
+                <span class="form-label">Category</span>
+                <select class="form-input" name="category" required>
+                  <option value="">Select</option>
+                  <option>Electronics</option>
+                  <option>Documents</option>
+                  <option>Bags</option>
+                  <option>Clothing</option>
+                  <option>Others</option>
+                </select>
+              </label>
+              <label class="form-field">
+                <span class="form-label">Last seen location</span>
+                <input class="form-input" type="text" name="location" placeholder="Pin or describe the area" />
+              </label>
+              <label class="form-field">
+                <span class="form-label">Date</span>
+                <input class="form-input" type="date" name="date" />
+              </label>
+              <label class="form-field form-field-full">
+                <span class="form-label">Description</span>
+                <textarea class="form-input" name="desc" rows="4" placeholder="Details that help identify your item"></textarea>
+              </label>
+            </div>
+            <div class="form-actions">
+              <button class="btn btn-primary" type="submit">Submit Lost Report</button>
+              <a class="btn btn-ghost" href="#features">Learn about AI matching</a>
+            </div>
+          </form>
+        </div>
+      </section>
+      <section id="report-found" class="section alt">
+        <div class="container">
+          <h2 class="section-title">Report Found Item</h2>
+          <form class="form-card" action="#" method="get">
+            <div class="form-grid">
+              <label class="form-field">
+                <span class="form-label">What did you find?</span>
+                <input class="form-input" type="text" name="found_name" placeholder="e.g., iPhone, Wallet" required />
+              </label>
+              <label class="form-field">
+                <span class="form-label">Found at</span>
+                <input class="form-input" type="text" name="found_location" placeholder="Pin or describe the area" />
+              </label>
+              <label class="form-field">
+                <span class="form-label">Date</span>
+                <input class="form-input" type="date" name="found_date" />
+              </label>
+              <label class="form-field form-field-full">
+                <span class="form-label">Description</span>
+                <textarea class="form-input" name="found_desc" rows="4" placeholder="Condition, identifiers, etc."></textarea>
+              </label>
+            </div>
+            <div class="form-actions">
+              <button class="btn btn-success" type="submit">Submit Found Report</button>
+              <a class="btn btn-ghost" href="#portals">Create an account</a>
+            </div>
+          </form>
+        </div>
+      </section>
+      <section id="about" class="section">
+        <div class="container">
+          <h2 class="section-title">About SafeReturn</h2>
+          <p>
+            SafeReturn is a civic platform built to increase trust and recovery rates for lost and found items
+            by connecting citizens with institutions and police through AI-assisted matching and verified returns.
+          </p>
+        </div>
+      </section>
+      <section id="contact" class="section alt">
+        <div class="container">
+          <h2 class="section-title">Contact</h2>
+          <p>Have questions? Reach us at <a href="mailto:support@safere.turn">support@safere.turn</a>.</p>
+        </div>
+      </section>
+      <section id="privacy" class="section">
+        <div class="container">
+          <h2 class="section-title">Privacy Policy</h2>
+          <p>
+            We respect your privacy. Reports are shared with verified institutions and police only to facilitate safe returns.
+            Personal information is handled according to applicable laws and best practices.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <a class="brand" href="#" aria-label="SafeReturn home">
+            <span class="brand-mark" aria-hidden="true">SR</span>
+            <span class="brand-text">SafeReturn</span>
+          </a>
+          <p class="footer-tag">Because every lost thing deserves to be found.</p>
+        </div>
+        <nav aria-label="Footer">
+          <ul class="footer-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li><a href="#privacy">Privacy Policy</a></li>
+            <li><a href="https://twitter.com" target="_blank" rel="noreferrer noopener">Twitter</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="container smallprint">
+        <p>© <span id="year"></span> SafeReturn. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <script src="./assets/js/app.js"></script>
+  </body>
+  </html>
+
+

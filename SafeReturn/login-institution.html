@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SafeReturn – Institution Login</title>
+    <link rel="icon" type="image/svg+xml" href="./assets/icons/favicon.svg" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="./assets/css/style.css" />
+  </head>
+  <body class="min-h-screen flex items-center justify-center">
+    <div class="bg-decor" aria-hidden="true"></div>
+    <main class="relative z-10 w-full max-w-md p-6">
+      <a href="./index.html" class="inline-flex items-center text-blue-300 font-semibold mb-4">← Back</a>
+      <div class="form-card p-6 rounded-2xl shadow-lg">
+        <div class="flex items-center gap-2 mb-4">
+          <span class="brand-mark">SR</span>
+          <h1 class="text-xl font-extrabold">SafeReturn – Institution Login</h1>
+        </div>
+        <div class="flex gap-3 mb-3">
+          <button id="tabLogin" class="btn btn-ghost" type="button">Login</button>
+          <button id="tabSignup" class="btn btn-ghost" type="button">Signup</button>
+        </div>
+        <form id="instSignupForm" class="space-y-4" novalidate>
+          <div>
+            <label class="block font-semibold mb-1">Name</label>
+            <input class="form-input w-full" type="text" name="name" placeholder="Your full name" required />
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block font-semibold mb-1">Age</label>
+              <input class="form-input w-full" type="number" name="age" min="1" max="120" placeholder="30" required />
+            </div>
+            <div>
+              <label class="block font-semibold mb-1">Gender</label>
+              <select class="form-input w-full" name="gender" required>
+                <option value="">Select</option>
+                <option>Female</option>
+                <option>Male</option>
+                <option>Non-binary</option>
+                <option>Prefer not to say</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label class="block font-semibold mb-1">Email</label>
+            <input class="form-input w-full" type="email" name="email" placeholder="you@example.com" required />
+          </div>
+          <div>
+            <label class="block font-semibold mb-1">Phone</label>
+            <input class="form-input w-full" type="tel" name="phone" placeholder="10-digit number" pattern="^[0-9]{10}$" required />
+          </div>
+          <div>
+            <label class="block font-semibold mb-1">Address</label>
+            <textarea class="form-input w-full" name="address" rows="2" placeholder="Street, City, State" required></textarea>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block font-semibold mb-1">Password</label>
+              <input class="form-input w-full" type="password" name="password" minlength="6" placeholder="••••••" required />
+            </div>
+            <div>
+              <label class="block font-semibold mb-1">Confirm Password</label>
+              <input class="form-input w-full" type="password" name="confirm" minlength="6" placeholder="••••••" required />
+            </div>
+          </div>
+          <button class="btn btn-primary w-full" type="submit">Create Account</button>
+        </form>
+        <form id="instLoginForm" class="space-y-4 hidden" novalidate>
+          <div>
+            <label class="block font-semibold mb-1">Email</label>
+            <input class="form-input w-full" type="email" name="email" placeholder="you@example.com" required />
+          </div>
+          <div>
+            <label class="block font-semibold mb-1">Password</label>
+            <input class="form-input w-full" type="password" name="password" minlength="6" placeholder="••••••" required />
+          </div>
+          <button class="btn btn-primary w-full" type="submit">Login</button>
+          <button id="deleteAccount" class="btn btn-ghost w-full" type="button">Delete account</button>
+        </form>
+      </div>
+    </main>
+    <script>
+      (function(){
+        const signupForm = document.getElementById('instSignupForm');
+        const loginForm = document.getElementById('instLoginForm');
+        const tabLogin = document.getElementById('tabLogin');
+        const tabSignup = document.getElementById('tabSignup');
+        function setTab(mode){
+          if(mode==='login'){ signupForm.classList.add('hidden'); loginForm.classList.remove('hidden'); }
+          else { loginForm.classList.add('hidden'); signupForm.classList.remove('hidden'); }
+        }
+        tabLogin.addEventListener('click', ()=> setTab('login'));
+        tabSignup.addEventListener('click', ()=> setTab('signup'));
+
+        signupForm.addEventListener('submit', function(e){
+          e.preventDefault();
+          const data = new FormData(signupForm);
+          const name = String(data.get('name')||'').trim();
+          const age = Number(data.get('age')||0);
+          const gender = String(data.get('gender')||'');
+          const email = String(data.get('email')||'').trim();
+          const phone = String(data.get('phone')||'').trim();
+          const address = String(data.get('address')||'').trim();
+          const password = String(data.get('password')||'');
+          const confirm = String(data.get('confirm')||'');
+          if(!name||!age||!gender||!email||!phone||!address||!password||!confirm){ alert('Please fill all fields'); return; }
+          if(password!==confirm){ alert('Passwords do not match'); return; }
+          localStorage.setItem('safereturn.institution', JSON.stringify({name, age, gender, email, phone, address, password}));
+          localStorage.setItem('safereturn.session', JSON.stringify({role:'institution', name, age, gender}));
+          window.location.href = './index.html#institution-dashboard';
+        });
+
+        loginForm.addEventListener('submit', function(e){
+          e.preventDefault();
+          const data = new FormData(loginForm);
+          const email = String(data.get('email')||'').trim();
+          const password = String(data.get('password')||'');
+          if(!email||!password){ alert('Please fill all fields'); return; }
+          const stored = localStorage.getItem('safereturn.institution');
+          if(!stored){ alert('No account found. Please signup first.'); return; }
+          const acc = JSON.parse(stored);
+          if(email===acc.email && password===acc.password){
+            localStorage.setItem('safereturn.session', JSON.stringify({role:'institution', name:acc.name, age:acc.age, gender:acc.gender}));
+            window.location.href = './index.html#institution-dashboard';
+          } else {
+            alert('Invalid credentials');
+          }
+        });
+
+        document.getElementById('deleteAccount').addEventListener('click', function(){
+          if(confirm('Delete your account? This cannot be undone.')){
+            localStorage.removeItem('safereturn.institution');
+            localStorage.removeItem('safereturn.session');
+            alert('Account deleted');
+            setTab('signup');
+          }
+        });
+        setTab('login');
+      })();
+    </script>
+  </body>
+  </html>
+
+
