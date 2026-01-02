@@ -1,0 +1,1515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AyurSutra - Authentic Panchakarma Wellness Center</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700&family=Crimson+Text:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        /* Modern CSS Reset */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* General Body & Typography Styles */
+        :root {
+            --cream-50: #fefdf8;
+            --sage-50: #f6f7f0;
+            --sage-100: #e8ede0;
+            --sage-200: #d1dac2;
+            --sage-500: #6b8e4e;
+            --sage-600: #567a3e;
+            --sage-700: #456334;
+            --sage-800: #39502c;
+            --sage-900: #2d4024;
+            --white: #ffffff;
+            --yellow-400: #facc15;
+            --blue-500: #3b82f6;
+            --blue-600: #2563eb;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-image {
+            height: 60px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #fefdf8 0%, #f6f7f0 50%, #e8ede0 100%);
+            color: var(--sage-800);
+            position: relative;
+        }
+
+        .font-serif {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .font-text {
+            font-family: 'Crimson Text', serif;
+        }
+
+        .container {
+            max-width: 80rem;
+            margin-left: auto;
+            margin-right: auto;
+            padding-left: 1rem;
+            padding-right: 1rem;
+        }
+
+        /* Animations & Effects */
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+        @keyframes floating {
+            0%, 100% { transform: translateY(0px); }
+            40% { transform: translateY(-10px); }
+        }
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .scroll-indicator {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #8faa76 0%, #6b8e4e 100%);
+            transform-origin: left;
+            transform: scaleX(0);
+            z-index: 100;
+        }
+        .nav-sticky {
+            backdrop-filter: blur(10px);
+            background: rgba(246, 247, 240, 0.9);
+            border-bottom: 1px solid rgba(139, 170, 118, 0.2);
+        }
+
+        /* Main Navigation */
+        .main-nav {
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 50;
+            transition: all 0.3s ease-in-out;
+        }
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 1rem;
+            padding-bottom: 1rem;
+        }
+        .nav-right-group {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+        .nav-links {
+            display: none;
+        }
+        .nav-links a {
+            color: var(--sage-700);
+            text-decoration: none;
+            transition: color 0.2s ease-in-out;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        .nav-links a:hover {
+            color: var(--sage-900);
+        }
+        .nav-links > * + * {
+            margin-left: 2rem;
+        }
+        .nav-actions .btn-primary {
+            background-color: var(--sage-600);
+            color: var(--white);
+            padding: 0.75rem 1.5rem;
+            border-radius: 9999px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            white-space: nowrap;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.2s ease-in-out, transform 0.2s ease-in-out;
+        }
+
+        .nav-actions .btn-primary:hover {
+            background-color: var(--sage-700);
+            transform: scale(1.05);
+        }
+        /* Hero Section */
+        .hero-section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: 5rem;
+            background-image: radial-gradient(circle at 1px 1px, rgba(107, 142, 78, 0.1) 1px, transparent 0);
+            background-size: 40px 40px;
+        }
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+        .hero-title {
+            font-size: 3rem;
+            line-height: 1.1;
+            font-weight: 700;
+            color: var(--sage-900);
+            margin-bottom: 1.5rem;
+        }
+        .hero-title .highlight {
+            color: var(--sage-600);
+        }
+        .hero-subtitle {
+            font-size: 1.25rem;
+            line-height: 1.75rem;
+            color: var(--sage-700);
+            margin-bottom: 2rem;
+        }
+        .hero-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        .hero-actions .btn {
+            padding: 1rem 2rem;
+            border-radius: 9999px;
+            font-size: 1.125rem;
+            font-weight: 600;
+            transition: all 0.2s ease-in-out;
+            cursor: pointer;
+        }
+        .hero-actions .btn:hover {
+            transform: scale(1.05);
+        }
+        .hero-actions .btn-primary {
+            background-color: var(--sage-600);
+            color: var(--white);
+            border: none;
+        }
+        .hero-actions .btn-primary:hover {
+            background-color: var(--sage-700);
+        }
+        .hero-actions .btn-secondary {
+            border: 2px solid var(--sage-600);
+            color: var(--sage-600);
+            background-color: transparent;
+        }
+        .hero-actions .btn-secondary:hover {
+            background-color: var(--sage-600);
+            color: var(--white);
+        }
+        .hero-image-wrapper {
+            position: relative;
+        }
+        .hero-image {
+            border-radius: 1.5rem;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            width: 100%;
+            height: 24rem;
+            object-fit: cover;
+        }
+        .hero-image-overlay {
+            position: absolute;
+            inset: 0;
+            background-image: linear-gradient(to top, rgba(45, 64, 36, 0.2), transparent);
+            border-radius: 1.5rem;
+        }
+        .hero-image-caption {
+            position: absolute;
+            bottom: 1.5rem;
+            left: 1.5rem;
+            color: var(--white);
+        }
+        .hero-image-caption p:first-child {
+            font-size: 1.125rem;
+            font-weight: 600;
+        }
+        .hero-image-caption p:last-child {
+            font-size: 0.875rem;
+            opacity: 0.9;
+            margin-top: 0.25rem;
+        }
+
+        /* General Section Styles */
+        .section {
+            padding-top: 5rem;
+            padding-bottom: 5rem;
+        }
+        .section-white { background-color: var(--white); }
+        .section-gradient { background: linear-gradient(135deg, #fefdf8 0%, #f6f7f0 50%, #e8ede0 100%); }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+        .section-title {
+            font-size: 2.25rem;
+            font-weight: 700;
+            color: var(--sage-900);
+            margin-bottom: 1.5rem;
+        }
+        .section-subtitle {
+            font-size: 1.25rem;
+            color: var(--sage-700);
+            max-width: 48rem;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* About Section */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 4rem;
+            align-items: center;
+            margin-bottom: 5rem;
+        }
+        .about-box {
+            background-color: var(--cream-50);
+            padding: 2rem;
+            border-radius: 1.5rem;
+            border: 1px solid var(--sage-200);
+        }
+        .about-box-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--sage-900);
+            margin-bottom: 1.5rem;
+        }
+        .about-box p {
+            color: var(--sage-700);
+            font-size: 1.125rem;
+            line-height: 1.75;
+            margin-bottom: 1.5rem;
+        }
+        .actions-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        .action-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            color: var(--sage-700);
+        }
+        .action-item .icon {
+            width: 1.5rem;
+            height: 1.5rem;
+            background-color: var(--sage-600);
+            border-radius: 9999px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 0.125rem;
+        }
+        .action-item .icon-inner {
+            width: 0.5rem;
+            height: 0.5rem;
+            background-color: var(--white);
+            border-radius: 9999px;
+        }
+        .action-item span { font-weight: 600; }
+        
+        .carousel-container {
+            position: relative;
+            max-width: 100%;
+            height: 30rem;
+            overflow: hidden;
+            border-radius: 1.5rem;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+        .carousel-item {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 1.5s ease-in-out;
+        }
+        .carousel-item.active {
+            opacity: 1;
+        }
+        .carousel-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .carousel-caption {
+            position: absolute;
+            bottom: 1.5rem;
+            left: 1.5rem;
+            color: var(--white);
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+        }
+        .carousel-caption h4 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        .carousel-caption p {
+            font-size: 0.875rem;
+            opacity: 0.9;
+        }
+
+        /* Benefits Section */
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+        .benefit-card {
+            background-color: var(--white);
+            padding: 2rem;
+            border-radius: 1.5rem;
+            box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -2px rgba(0,0,0,0.05);
+            border: 1px solid var(--sage-100);
+            transition: box-shadow 0.2s ease-in-out, transform 0.2s ease-in-out;
+        }
+        .benefit-card:hover {
+            box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1), 0 10px 10px -5px rgba(0,0,0,0.04);
+            transform: translateY(-5px);
+        }
+        .benefit-card .icon-wrapper {
+            width: 4rem;
+            height: 4rem;
+            background-color: var(--sage-100);
+            border-radius: 9999px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+        }
+        .benefit-card .icon-wrapper svg {
+            width: 2rem;
+            height: 2rem;
+            color: var(--sage-600);
+        }
+        .benefit-card h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--sage-900);
+            margin-bottom: 1rem;
+        }
+
+        /* Stats Section */
+        .stats-section {
+            background-color: var(--sage-900);
+            color: var(--white);
+            text-align: center;
+        }
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(1, 1fr);
+            gap: 2rem;
+        }
+        .stat-card {
+            background-color: var(--sage-800);
+            padding: 2rem;
+            border-radius: 1.5rem;
+            border: 1px solid var(--sage-700);
+        }
+        .stat-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--yellow-400);
+            margin-bottom: 0.5rem;
+        }
+        .stat-label {
+            font-size: 1.25rem;
+            color: var(--sage-200);
+        }
+        @media (min-width: 640px) {
+            .stats-container {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        /* Process Section (Timeline) */
+        .timeline-container {
+            position: relative;
+        }
+        .timeline-line {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            height: 100%;
+            width: 4px;
+            background-color: var(--sage-200);
+            display: none;
+        }
+        .timeline-items {
+            display: flex;
+            flex-direction: column;
+            gap: 4rem;
+        }
+        .timeline-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .read-btn {
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: none;
+  background: #f8e8c2;  /* Soft Ayurvedic amber */
+  color: #6b4a00;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  margin-left: 0.5rem;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+  transition: background 0.2s ease;
+}
+.read-btn:hover { background: #fbf1d0; }
+        
+        .timeline-content {
+            width: 100%;
+            text-align: center;
+        }
+        .timeline-content h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--sage-900);
+            margin-bottom: 1rem;
+        }
+        .timeline-content p {
+            color: var(--sage-700);
+            font-size: 1.125rem;
+        }
+        .timeline-dot {
+            position: relative;
+            z-index: 10;
+            width: 5rem;
+            height: 5rem;
+            background-color: var(--sage-600);
+            border-radius: 9999px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 1rem 0;
+        }
+        .timeline-dot span {
+            color: var(--white);
+            font-weight: 700;
+            font-size: 1.25rem;
+        }
+        .timeline-image {
+            width: 100%;
+            height: 12rem;
+            object-fit: cover;
+            border-radius: 1rem;
+            box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -2px rgba(0,0,0,0.05);
+        }
+
+        /* Testimonials Section */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+        .testimonial-card {
+            background-color: var(--white);
+            padding: 2rem;
+            border-radius: 1.5rem;
+            box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -2px rgba(0,0,0,0.05);
+        }
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        .testimonial-author img {
+            width: 4rem;
+            height: 4rem;
+            border-radius: 9999px;
+            object-fit: cover;
+            margin-right: 1rem;
+        }
+        .testimonial-author h4 {
+            font-weight: 700;
+            color: var(--sage-900);
+        }
+        .testimonial-author p {
+            font-size: 0.875rem;
+            color: var(--sage-600);
+            margin-top: 0.25rem;
+        }
+        .testimonial-card > p {
+            color: var(--sage-700);
+            font-size: 1.125rem;
+            margin-bottom: 1rem;
+        }
+        .rating-stars {
+            display: flex;
+            color: var(--yellow-400);
+        }
+        .rating-stars svg {
+            width: 1.25rem;
+            height: 1.25rem;
+            fill: currentColor;
+        }
+
+        /* Footer */
+        .main-footer {
+            background-color: var(--sage-900);
+            color: var(--white);
+            border-top: 1px solid var(--sage-800);
+        }
+        .main-footer .container {
+            padding-top: 1.5rem;
+            padding-bottom: 1.5rem;
+            text-align: center;
+        }
+        .main-footer p {
+            color: var(--sage-200);
+        }
+
+        /* Media Queries for Responsiveness */
+        @media (min-width: 640px) {
+            .container {
+                padding-left: 1.5rem;
+                padding-right: 1.5rem;
+            }
+            .hero-actions {
+                flex-direction: row;
+            }
+        }
+        @media (min-width: 768px) {
+            .nav-links {
+                display: flex;
+                align-items: center;
+            }
+            .benefits-grid { grid-template-columns: repeat(2, 1fr); }
+            .testimonials-grid { grid-template-columns: repeat(2, 1fr); }
+            /* Timeline responsive styles */
+            .timeline-line { display: block; }
+            .timeline-item {
+                flex-direction: row;
+            }
+            .timeline-content {
+                width: 50%;
+            }
+            .timeline-item:nth-child(odd) .timeline-content {
+                text-align: right;
+                padding-right: 3rem;
+            }
+            .timeline-item:nth-child(even) .timeline-content {
+                order: 2;
+                text-align: left;
+                padding-left: 3rem;
+            }
+            .timeline-dot {
+                margin: 0;
+            }
+            .timeline-image-container {
+                width: 50%;
+            }
+             .timeline-item:nth-child(odd) .timeline-image-container {
+                padding-left: 3rem;
+            }
+             .timeline-item:nth-child(even) .timeline-image-container {
+                order: 1;
+                padding-right: 3rem;
+            }
+        }
+        @media (min-width: 1024px) {
+            .container {
+                padding-left: 2rem;
+                padding-right: 2rem;
+            }
+            .hero-grid { grid-template-columns: repeat(2, 1fr); }
+            .hero-title { font-size: 4.5rem; }
+            .about-grid { grid-template-columns: repeat(2, 1fr); }
+            .benefits-grid { grid-template-columns: repeat(3, 1fr); }
+            .testimonials-grid { grid-template-columns: repeat(3, 1fr); }
+            .section-title { font-size: 3rem; }
+        }
+
+        /* CHATBOT STYLES */
+        .chatbot-widget {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            z-index: 1000;
+        }
+        .chatbot-button {
+            background-color: var(--sage-600);
+            color: var(--white);
+            width: 4rem;
+            height: 4rem;
+            border-radius: 9999px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -2px rgba(0,0,0,0.05);
+            cursor: pointer;
+            transition: transform 0.2s ease-in-out;
+        }
+        .chatbot-button:hover {
+            transform: scale(1.1);
+        }
+        .chatbot-button svg {
+            width: 2.5rem;
+            height: 2.5rem;
+            fill: var(--white);
+            transition: transform 0.2s ease-in-out;
+        }
+        .chatbot-container {
+            position: fixed;
+            bottom: 6rem;
+            right: 2rem;
+            width: 100%;
+            max-width: 24rem;
+            background-color: var(--sage-50);
+            border-radius: 1.5rem;
+            box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1), 0 10px 10px -5px rgba(0,0,0,0.04);
+            display: flex;
+            flex-direction: column;
+            transform: scale(0.8) translateY(1rem);
+            transform-origin: bottom right;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            height: 30rem;
+        }
+        .chatbot-container.open {
+            transform: scale(1) translateY(0);
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .chatbot-header {
+            background-color: var(--sage-600);
+            color: var(--white);
+            padding: 1.5rem;
+            border-top-left-radius: 1.5rem;
+            border-top-right-radius: 1.5rem;
+        }
+        .chatbot-header h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        .chatbot-header p {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            margin-top: 0.25rem;
+        }
+        .chatbot-messages {
+            flex-grow: 1;
+            padding: 1rem;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            -webkit-overflow-scrolling: touch;
+        }
+        .message {
+            max-width: 85%;
+            padding: 0.75rem 1rem;
+            border-radius: 1.5rem;
+            line-height: 1.5;
+            word-wrap: break-word;
+        }
+        .message.user {
+            background-color: var(--blue-600);
+            color: var(--white);
+            align-self: flex-end;
+            border-bottom-right-radius: 0.5rem;
+        }
+        .message.bot {
+            background-color: var(--sage-100);
+            color: var(--sage-900);
+            align-self: flex-start;
+            border-bottom-left-radius: 0.5rem;
+        }
+        .typing-indicator {
+            display: none;
+            padding: 0.75rem 1rem;
+        }
+        .typing-dots {
+            display: flex;
+            gap: 0.25rem;
+            align-items: center;
+        }
+        .typing-dot {
+            width: 0.5rem;
+            height: 0.5rem;
+            background-color: var(--sage-400);
+            border-radius: 9999px;
+            animation: bounce 1.4s infinite ease-in-out;
+        }
+        .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+        .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+        @keyframes bounce {
+            0%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-0.5rem); }
+        }
+        .chatbot-input-container {
+            padding: 1rem;
+            border-top: 1px solid var(--sage-200);
+        }
+        .chatbot-input-form {
+            display: flex;
+            gap: 0.5rem;
+        }
+        .chatbot-input {
+            flex-grow: 1;
+            padding: 0.75rem 1rem;
+            border-radius: 9999px;
+            border: 1px solid var(--sage-200);
+            background-color: var(--white);
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.2s ease-in-out;
+        }
+        .chatbot-input:focus {
+            border-color: var(--sage-500);
+        }
+        .chatbot-send-btn {
+            background-color: var(--sage-600);
+            border: none;
+            width: 2.75rem;
+            height: 2.75rem;
+            border-radius: 9999px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background-color 0.2s ease-in-out;
+        }
+        .chatbot-send-btn:hover {
+            background-color: var(--sage-700);
+        }
+        .chatbot-send-btn svg {
+            width: 1.5rem;
+            height: 1.5rem;
+            fill: var(--white);
+        }
+    </style>
+</head>
+<body>
+    <div class="scroll-indicator" id="scrollIndicator"></div>
+
+    <nav class="main-nav" id="navbar">
+        <div class="container nav-container">
+            <div class="logo-container">
+                 <img src="pic1.png" alt="AyurSutra Logo" class="logo-image">
+            </div>
+            <div class="nav-right-group">
+                <nav class="nav-links">
+                    <a href="#home">Home</a>
+                    <a href="#about">About Panchakarma</a>
+                    <a href="#benefits">Benefits</a>
+                    <a href="#process">Process</a>
+                    <a href="#testimonials">Testimonials</a>
+                </nav>
+                <div class="nav-actions">
+                    <button id="readAloudBtn" class="read-btn" aria-label="Read page aloud">🔊</button>
+                    <select id="langSelector" class="bg-white border border-sage-200 text-sage-800 text-sm rounded-full focus:ring-sage-300 focus:border-sage-300 block p-2">
+                            <option value="en">English</option
+                            <option value="hi">हिन्दी</option>
+                            <option value="mr">मराठी</option>
+  <option value="ta">தமிழ்</option>
+  <option value="bn">বাংলা</option>
+                    </select>  
+                    <button onclick="window.location.href='loginup.html'" class="btn-primary">
+                        Sign In / Up
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <section id="home" class="hero-section">
+        <div class="container">
+            <div class="hero-grid">
+                <div class="fade-in">
+                    <h1 class="font-serif hero-title">
+                        Ancient Wisdom for
+                        <span class="highlight">Modern Healing</span>
+                    </h1>
+                    <p class="font-text hero-subtitle">
+                        Experience the transformative power of authentic Panchakarma therapy.
+                        Detoxify your body, rejuvenate your spirit, and restore perfect balance
+                        through time-tested Ayurvedic practices.
+                    </p>
+                    <div class="hero-actions">
+                        <button onclick="window.location.href='loginup.html'" class="btn btn-primary">
+                            Book Now
+                        </button>
+                        <button onclick="scrollToSection('about')" class="btn btn-secondary">
+                            Learn More
+                        </button>
+                    </div>
+                </div>
+                <div class="fade-in floating">
+                    <div class="hero-image-wrapper">
+                        <img src="https://mauryaayurveda.com/wp-content/uploads/2022/09/abhyanga-treatment.jpg"
+                             alt="Panchakarma Therapy"
+                             class="hero-image">
+                        <div class="hero-image-overlay"></div>
+                        <div class="hero-image-caption">
+                            <p>Traditional Abhyanga</p>
+                            <p>Therapeutic Oil Massage</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="section section-white">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2 class="font-serif section-title">
+                    What is Panchakarma?
+                </h2>
+                <p class="font-text section-subtitle">
+                    Discover the ancient science of complete body purification and rejuvenation
+                </p>
+            </div>
+
+            <div class="about-grid">
+                <div class="fade-in">
+                    <div class="about-box">
+                        <h3 class="font-serif about-box-title">The Five Sacred Actions</h3>
+                        <p class="font-text">
+                            Panchakarma, meaning "five actions," is the cornerstone of Ayurvedic detoxification.
+                            These five therapeutic procedures work synergistically to eliminate toxins,
+                            balance doshas, and restore your natural state of health and vitality.
+                        </p>
+                        <div class="actions-list">
+                            <div class="action-item"><div class="icon"><div class="icon-inner"></div></div><p class="font-text"><span>Vamana:</span> Therapeutic emesis to eliminate excess Kapha from the respiratory tract and stomach.</p></div>
+                            <div class="action-item"><div class="icon"><div class="icon-inner"></div></div><p class="font-text"><span>Virechana:</span> Medicated purgation therapy to cleanse the gastrointestinal tract and remove excess Pitta.</p></div>
+                            <div class="action-item"><div class="icon"><div class="icon-inner"></div></div><p class="font-text"><span>Basti:</span> Medicated enemas for cleansing the colon and balancing the Vata dosha, addressing a wide range of ailments.</p></div>
+                            <div class="action-item"><div class="icon"><div class="icon-inner"></div></div><p class="font-text"><span>Nasya:</span> Nasal administration of medicated oil to clear nasal passages, improve sensory perception, and relieve head and neck issues.</p></div>
+                            <div class="action-item"><div class="icon"><div class="icon-inner"></div></div><p class="font-text"><span>Raktamokshana:</span> A gentle blood purification therapy to cleanse the blood and treat various skin conditions and chronic inflammation.</p></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="fade-in">
+                    <div class="carousel-container" id="carousel-container">
+                        <div class="carousel-item active">
+                            <img src="https://www.keralatourism.org/_next/image/?url=http%3A%2F%2F127.0.0.1%2Fktadmin%2Fimg%2Fpages%2Fmobile%2Fshirodhara-1729347103_754417260120887e3ef5.webp&w=3840&q=75" alt="Ayurvedic Treatment">
+                            <div class="carousel-caption">
+                                <h4>Shirodhara Therapy</h4>
+                                <p>A calming and meditative treatment for the mind.</p>
+                            </div>
+                        </div>
+                        <div class="carousel-item">
+                            <img src="https://mauryaayurveda.com/wp-content/uploads/2022/09/abhyanga-treatment.jpg" alt="Panchakarma Treatment">
+                            <div class="carousel-caption">
+                                <h4>Abhyanga Massage</h4>
+                                <p>Full-body oil massage for detoxification and nourishment.</p>
+                            </div>
+                        </div>
+                        <div class="carousel-item">
+                            <img src="https://www.swasthyaayurveda.com/wp-content/uploads/2021/02/swasthya-steam-bath.jpg" alt="Authentic Ayurvedic">
+                            <div class="carousel-caption">
+                                <h4>Herbal Steam Bath</h4>
+                                <p>Opens up pores and helps with elimination of toxins.</p>
+                            </div>
+                        </div>
+                        <div class="carousel-item">
+                            <img src="https://www.ayurindus.com/wp-content/uploads/2010/12/Nasya-1024x768.jpg" alt="Authentic Ayurvedic">
+                            <div class="carousel-caption">
+                                <h4>Nasya Therapy</h4>
+                                <p>Nasal administration for clearing the head and sinuses.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="benefits" class="section section-gradient">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2 class="font-serif section-title">Transform Your Health</h2>
+                <p class="font-text section-subtitle">
+                    Experience the profound benefits of authentic Panchakarma therapy
+                </p>
+            </div>
+
+            <div class="benefits-grid">
+                <div class="benefit-card fade-in">
+                    <div class="icon-wrapper"><svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+                    <h3 class="font-serif">Complete Detoxification</h3>
+                    <p class="font-text">Panchakarma is a powerful method for eliminating deep-seated toxins (Ama) from the body's tissues. This systematic purification process helps restore cellular health and optimal organ function.</p>
+                </div>
+
+                <div class="benefit-card fade-in">
+                    <div class="icon-wrapper"><svg fill="currentColor" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></div>
+                    <h3 class="font-serif">Stress Relief</h3>
+                    <p class="font-text">Through therapeutic treatments like Abhyanga and Shirodhara, Panchakarma calms the nervous system and promotes a state of deep relaxation. This leads to a reduction in stress hormones and a peaceful mind.</p>
+                </div>
+
+                <div class="benefit-card fade-in">
+                    <div class="icon-wrapper"><svg fill="currentColor" viewBox="0 0 24 24"><path d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg></div>
+                    <h3 class="font-serif">Enhanced Immunity</h3>
+                    <p class="font-text">By purifying the body at a deep cellular level, Panchakarma strengthens your natural defense mechanisms and improves overall resistance to various diseases, protecting you from future illnesses.</p>
+                </div>
+
+                <div class="benefit-card fade-in">
+                    <div class="icon-wrapper"><svg fill="currentColor" viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg></div>
+                    <h3 class="font-serif">Increased Energy</h3>
+                    <p class="font-text">Eliminating toxins and balancing your doshas allows your body's energy channels to flow freely. This results in a noticeable increase in vitality, reduced fatigue, and sustained energy throughout your day.</p>
+                </div>
+
+                <div class="benefit-card fade-in">
+                    <div class="icon-wrapper"><svg fill="currentColor" viewBox="0 0 24 24"><path d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg></div>
+                    <h3 class="font-serif">Mental Clarity</h3>
+                    <p class="font-text">Panchakarma therapies cleanse the mind and nervous system, leading to improved focus, enhanced memory, and a greater sense of mental peace. It helps to clear the mental fog often caused by modern life.</p>
+                </div>
+
+                <div class="benefit-card fade-in">
+                    <div class="icon-wrapper"><svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg></div>
+                    <h3 class="font-serif">Emotional Balance</h3>
+                    <p class="font-text">By balancing the mind and body, Panchakarma helps to release suppressed emotions and psychological stress. This holistic approach fosters emotional stability and a more harmonious state of being.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="process" class="section section-white">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2 class="font-serif section-title">Your Healing Journey</h2>
+                <p class="font-text section-subtitle">
+                    A personalized path to wellness guided by expert practitioners
+                </p>
+            </div>
+
+            <div class="timeline-container">
+                <div class="timeline-line"></div>
+                <div class="timeline-items">
+                    <div class="timeline-item fade-in">
+                        <div class="timeline-content">
+                            <h3 class="font-serif">Initial Consultation</h3>
+                            <p class="font-text">
+                                We begin with a comprehensive assessment of your unique constitution (doshas), health history, and treatment goals with our experienced Ayurvedic practitioners.
+                            </p>
+                        </div>
+                        <div class="timeline-dot"><span>1</span></div>
+                        <div class="timeline-image-container">
+                            <img src="https://ayurhealthcare.com.au/wp-content/uploads/2023/06/ayurvedic-initial-consultation.jpg"
+                                 alt="Consultation" class="timeline-image">
+                        </div>
+                    </div>
+
+                    <div class="timeline-item fade-in">
+                        <div class="timeline-image-container">
+                             <img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80"
+                                 alt="Preparation" class="timeline-image">
+                        </div>
+                        <div class="timeline-dot"><span>2</span></div>
+                        <div class="timeline-content">
+                            <h3 class="font-serif">Preparation Phase</h3>
+                            <p class="font-text">
+                                Pre-treatment preparation, known as Purva Karma, includes personalized dietary guidelines, herbal medicines, and preparatory therapies like Snehana (oleation) and Swedana (sudation) to ready your body for the main cleansing actions.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item fade-in">
+                        <div class="timeline-content">
+                            <h3 class="font-serif">Main Treatment</h3>
+                            <p class="font-text">
+                                The main therapeutic phase, or Pradhana Karma, consists of the five personalized Panchakarma procedures administered by our certified therapists in a serene, healing environment. This is where deep purification occurs.
+                            </p>
+                        </div>
+                        <div class="timeline-dot"><span>3</span></div>
+                        <div class="timeline-image-container">
+                             <img src="https://static.wixstatic.com/media/f6e6eb_299b1766d2914b9ab0617a476a2044c3~mv2.jpg/v1/fill/w_568,h_300,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/f6e6eb_299b1766d2914b9ab0617a476a2044c3~mv2.jpg"
+                                 alt="Treatment" class="timeline-image">
+                        </div>
+                    </div>
+
+                    <div class="timeline-item fade-in">
+                        <div class="timeline-image-container">
+                             <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ3er85r9VfDzs_IE1x0No8UWDU4cD6Eyj_hRqAY2uXv5W_W9AhzBVAMBctQNG5dqrMRWg&usqp=CAU"
+                                 alt="Recovery" class="timeline-image">
+                        </div>
+                        <div class="timeline-dot"><span>4</span></div>
+                        <div class="timeline-content">
+                            <h3 class="font-serif">Recovery & Follow-up</h3>
+                            <p class="font-text">
+                                Post-treatment care, or Paschat Karma, is vital for long-lasting results. We provide dietary recommendations, lifestyle modifications, and ongoing support to help your body re-establish perfect health and harmony.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="testimonials" class="section section-gradient">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2 class="font-serif section-title">Success Stories</h2>
+                <p class="font-text section-subtitle">Real transformations from our community</p>
+            </div>
+
+            <div class="testimonials-grid">
+                <div class="testimonial-card fade-in">
+                    <div class="testimonial-author">
+                        <img src="https://images.unsplash.com/photo-1494790108755-2616c06e14ca?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" alt="Sarah" />
+                        <div>
+                            <h4 class="font-serif">Sarah Mitchell</h4>
+                            <p>Marketing Executive</p>
+                        </div>
+                    </div>
+                    <p class="font-text">
+                        "After struggling with chronic stress and digestive issues for years, Panchakarma completely transformed my health. I feel more energetic and balanced than ever before."
+                    </p>
+                    <div class="rating-stars">
+                        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                    </div>
+                </div>
+
+                <div class="testimonial-card fade-in">
+                    <div class="testimonial-author">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" alt="Rajesh" />
+                        <div>
+                            <h4 class="font-serif">Rajesh Patel</h4>
+                            <p>Software Engineer</p>
+                        </div>
+                    </div>
+                    <p class="font-text">
+                        "The personalized approach and attention to detail at AyurSutra exceeded my expectations. My arthritis pain has significantly reduced after the treatment."
+                    </p>
+                    <div class="rating-stars">
+                        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                    </div>
+                </div>
+
+                <div class="testimonial-card fade-in">
+                    <div class="testimonial-author">
+                        <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" alt="Priya" />
+                        <div>
+                            <h4 class="font-serif">Priya Sharma</h4>
+                            <p>Yoga Instructor</p>
+                        </div>
+                    </div>
+                    <p class="font-text">
+                        "The holistic approach here is truly authentic. I've experienced deep healing not just physically, but mentally and emotionally as well."
+                    </p>
+                    <div class="rating-stars">
+                        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="main-footer">
+        <div class="container">
+            <p>&copy; 2025 AyurSutra. All rights reserved. | Authentic Panchakarma Treatment Booking Platform</p>
+        </div>
+    </footer>
+
+    <div class="chatbot-widget">
+        <button class="chatbot-button" id="chatbotToggle">
+            <svg viewBox="0 0 24 24">
+                <path d="M12 2C17.5 2 22 6.5 22 12C22 17.5 17.5 22 12 22C10.3 22 8.7 21.6 7.3 20.9L2 22L3.1 16.7C2.4 15.3 2 13.7 2 12C2 6.5 6.5 2 12 2ZM8 11H16V13H8V11ZM8 8H16V10H8V8ZM8 14H13V16H8V14Z"/>
+            </svg>
+        </button>
+
+        <div class="chatbot-container" id="chatbotContainer">
+            <div class="chatbot-header">
+                <h3>Ayur-Bot</h3>
+                <p>Ask me anything about Panchakarma or our treatments!</p>
+            </div>
+
+            <div class="chatbot-messages" id="chatbotMessages">
+                <div class="message bot">
+                    <div class="message-content">
+                        👋 Greetings! I am Ayur-Bot, your guide to AyurSutra. How may I assist you today on your journey to wellness?
+                    </div>
+                </div>
+            </div>
+
+            <div class="typing-indicator" id="typingIndicator">
+                <div class="typing-dots">
+                    <div class="typing-dot"></div>
+                    <div class="typing-dot"></div>
+                    <div class="typing-dot"></div>
+                </div>
+            </div>
+
+            <div class="chatbot-input-container">
+                <form class="chatbot-input-form" id="chatbotForm">
+                    <input
+                        type="text"
+                        class="chatbot-input"
+                        id="chatbotInput"
+                        placeholder="Ask about treatments, benefits, or process..."
+                        autocomplete="off"
+                    >
+                    <button type="submit" class="chatbot-send-btn">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M2 21L23 12L2 3V10L17 12L2 14V21Z"/>
+                        </svg>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+<!-- Load translations first -->
+    <script src="translation.js"></script> 
+    <script>
+        // --- Smooth Scrolling for Nav Links & Buttons ---
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        function scrollToSection(sectionId) {
+            document.getElementById(sectionId).scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // --- Animations & Effects on Scroll ---
+        document.addEventListener('DOMContentLoaded', () => {
+            // Fade-in animation observer
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.fade-in').forEach(el => {
+                observer.observe(el);
+            });
+
+            // Navbar sticky effect & scroll indicator
+            const navbar = document.getElementById('navbar');
+            const scrollIndicator = document.getElementById('scrollIndicator');
+            const scrollHandler = () => {
+                // Sticky Nav
+                if (window.scrollY > 50) {
+                    navbar.classList.add('nav-sticky');
+                } else {
+                    navbar.classList.remove('nav-sticky');
+                }
+
+                // Scroll Indicator
+                const totalHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+                const scrollProgress = (window.scrollY / totalHeight) * 100;
+                scrollIndicator.style.transform = `scaleX(${scrollProgress / 100})`;
+            };
+
+            window.addEventListener('scroll', scrollHandler);
+            scrollHandler(); // Initial check
+        });
+
+        // --- CAROUSEL FUNCTIONALITY ---
+        const carouselItems = document.querySelectorAll('.carousel-item');
+        let currentSlide = 0;
+
+        function showSlide(index) {
+            carouselItems.forEach((item, i) => {
+                item.classList.remove('active');
+            });
+            carouselItems[index].classList.add('active');
+        }
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % carouselItems.length;
+            showSlide(currentSlide);
+        }
+
+        // Auto-play the carousel every 5 seconds
+        setInterval(nextSlide, 5000);
+        showSlide(currentSlide); // Show the first slide initially
+
+        // --- Read Aloud Feature ---
+const languageVoices = {
+  en: "en-US",
+  hi: "hi-IN",
+  mr: "mr-IN",
+  ta: "ta-IN",
+  bn: "bn-IN"
+};
+
+// Find voice matching language code
+function findVoice(preferredLocale) {
+  const voices = speechSynthesis.getVoices() || [];
+  if (voices.length === 0) return null;
+  let v = voices.find(voice => voice.lang.toLowerCase() === preferredLocale.toLowerCase());
+  if (v) return v;
+  const prefix = preferredLocale.split("-")[0];
+  return voices.find(voice => voice.lang.toLowerCase().startsWith(prefix)) || null;
+}
+
+// Collect readable text (hero, about, benefits, process, footer)
+function collectReadableText() {
+  const parts = [];
+  document.querySelectorAll(".hero-title, .hero-subtitle, #about .section-title, #about .about-box p, .action-item p, .benefit-card h3, .benefit-card p, .timeline-item h3, .timeline-item p, footer p")
+    .forEach(el => parts.push(el.innerText));
+  return parts.join(". ");
+}
+
+async function speakPageToggle() {
+  const btn = document.getElementById("readAloudBtn");
+  if (!btn) return;
+
+  // Stop if already speaking
+  if (speechSynthesis.speaking || speechSynthesis.pending) {
+    speechSynthesis.cancel();
+    btn.textContent = "🔊 Read Aloud";
+    return;
+  }
+
+  // Load voices (delayed on some browsers)
+  if (speechSynthesis.getVoices().length === 0) {
+    await new Promise(resolve => {
+      speechSynthesis.onvoiceschanged = () => resolve();
+      setTimeout(resolve, 700);
+    });
+  }
+
+  const pageLang = document.documentElement.lang || "en";
+  const locale = languageVoices[pageLang] || "en-US";
+  const voice = findVoice(locale);
+
+  const text = collectReadableText();
+  if (!text) return;
+
+  const utterance = new SpeechSynthesisUtterance(text);
+  utterance.lang = locale;
+  if (voice) utterance.voice = voice;
+
+  btn.textContent = "⏸ Pause";
+
+  utterance.onend = () => {
+    btn.textContent = "🔊 Read Aloud";
+  };
+  utterance.onerror = () => {
+    btn.textContent = "🔊 Read Aloud";
+  };
+
+  speechSynthesis.speak(utterance);
+}
+
+// Init button
+document.addEventListener("DOMContentLoaded", () => {
+  const btn = document.getElementById("readAloudBtn");
+  if (btn) btn.addEventListener("click", speakPageToggle);
+});
+        
+
+        // --- Language Persistence & Switch ---
+document.addEventListener("DOMContentLoaded", () => {
+  const savedLang = localStorage.getItem("selectedLang") || "en";
+  switchLanguage(savedLang);
+
+  const langSelector = document.getElementById("langSelector");
+  if (langSelector) {
+    langSelector.value = savedLang;
+    langSelector.addEventListener("change", (e) => {
+      const chosenLang = e.target.value;
+      switchLanguage(chosenLang);
+      localStorage.setItem("selectedLang", chosenLang);
+    });
+  }
+});
+        // --- STATIC CHATBOT FUNCTIONALITY ---
+        class AyurSutraChatbot {
+            constructor() {
+                this.isOpen = false;
+                this.messages = [];
+
+                this.chatbotToggle = document.getElementById('chatbotToggle');
+                this.chatbotContainer = document.getElementById('chatbotContainer');
+                this.chatbotMessages = document.getElementById('chatbotMessages');
+                this.chatbotForm = document.getElementById('chatbotForm');
+                this.chatbotInput = document.getElementById('chatbotInput');
+                this.typingIndicator = document.getElementById('typingIndicator');
+
+                this.responses = {
+                    greetings: [
+                        "Hello! Welcome to AyurSutra! 🌿 How can I help you on your wellness journey?",
+                        "Hi there! I'm Ayur-Bot. What would you like to know about Panchakarma?",
+                        "Welcome to AyurSutra! Ready to feel better? Ask me anything about our services!"
+                    ],
+                    benefits: [
+                        "Panchakarma offers a wide range of benefits, including complete detoxification, stress relief, enhanced immunity, and increased energy. Our patients also report improved mental clarity and emotional balance.",
+                        "Looking to transform your health? Panchakarma helps eliminate deep-seated toxins, strengthens your immune system, and can improve focus and cognitive function. It's a holistic approach to well-being.",
+                        "Some of the key benefits of our Panchakarma therapy include profound relaxation, a reduction in stress hormones, and improved resistance to diseases. We have a 95% treatment success rate!"
+                    ],
+                    process: [
+                        "The healing journey involves four main phases: Initial Consultation to assess your unique constitution; a Preparation Phase with dietary guidelines and herbal remedies; the Main Treatment of the five cleansing actions; and a final Recovery & Follow-up phase for lasting results. It is a personalized path guided by our expert practitioners.",
+                        "Your journey with us begins with a comprehensive consultation. After that, we prepare you with therapies like Snehana (oleation) and Swedana (sudation) before the main therapeutic procedures begin. Finally, we provide post-treatment care for optimal results."
+                    ],
+                    treatments: [
+                        "Panchakarma means 'five actions.' The five core therapeutic procedures are Vamana (therapeutic emesis), Virechana (medicated purgation), Basti (medicated enemas), Nasya (nasal administration), and Raktamokshana (blood purification). Each one is a cornerstone of Ayurvedic detoxification.",
+                        "We offer a variety of traditional Panchakarma treatments designed to eliminate toxins and restore your natural state of health. These include specific therapies for different doshic imbalances, like Virechana for Pitta or Basti for Vata."
+                    ],
+                    about: [
+                        "AyurSutra is an authentic Panchakarma wellness center dedicated to ancient wisdom for modern healing. We use time-tested Ayurvedic practices to help you detoxify and rejuvenate your spirit, backed by over 25 years of expertise.",
+                        "We believe in a holistic approach to healing. Our focus is not just on treating symptoms, but on restoring the body's natural balance to achieve lasting wellness. We have helped over 10,000 happy patients."
+                    ],
+                    stats: [
+                        "We are proud of our achievements! We have helped over 10,000 happy patients over 25 years of expertise, with a 95% treatment success rate. Our experience ensures you receive authentic and effective care."
+                    ],
+                    default: [
+                        "I'm sorry, I couldn't understand that. I can help with general questions about Panchakarma, its benefits, or our process.",
+                        "I'm here to help with questions about AyurSutra. For a more detailed inquiry, please try rephrasing your question. I can help with topics like 'What is Panchakarma?' or 'What are the benefits?'"
+                    ]
+                };
+
+                this.init();
+            }
+
+            init() {
+                this.chatbotToggle.addEventListener('click', () => this.toggleChat());
+                this.chatbotForm.addEventListener('submit', (e) => this.handleSubmit(e));
+                this.chatbotMessages.scrollTop = this.chatbotMessages.scrollHeight;
+            }
+
+            toggleChat() {
+                this.isOpen = !this.isOpen;
+                this.chatbotContainer.classList.toggle('open', this.isOpen);
+                this.chatbotToggle.classList.toggle('open', this.isOpen);
+
+                if (this.isOpen) {
+                    this.chatbotInput.focus();
+                }
+            }
+
+            async handleSubmit(e) {
+                e.preventDefault();
+                const userMessage = this.chatbotInput.value.trim();
+                if (!userMessage) return;
+
+                this.addMessage(userMessage, 'user');
+                this.chatbotInput.value = '';
+                this.chatbotInput.disabled = true;
+
+                this.showTyping();
+
+                await this.delay(1000 + Math.random() * 1500);
+
+                const botResponse = this.generateResponse(userMessage);
+                this.addMessage(botResponse, 'bot');
+
+                this.hideTyping();
+                this.chatbotInput.disabled = false;
+                this.chatbotInput.focus();
+            }
+
+            generateResponse(userQuery) {
+                const msg = userQuery.toLowerCase();
+
+                if (msg.includes('hello') || msg.includes('hi') || msg.includes('hey') || msg.includes('greetings')) {
+                    return this.getRandomResponse('greetings');
+                }
+                if (msg.includes('benefits') || msg.includes('help me') || msg.includes('transform') || msg.includes('immunity') || msg.includes('detox')) {
+                    return this.getRandomResponse('benefits');
+                }
+                if (msg.includes('process') || msg.includes('journey') || msg.includes('how it works') || msg.includes('phases')) {
+                    return this.getRandomResponse('process');
+                }
+                if (msg.includes('treatments') || msg.includes('what are the') || msg.includes('panchakarma') || msg.includes('actions') || msg.includes('virechana') || msg.includes('vamana') || msg.includes('basti')) {
+                    return this.getRandomResponse('treatments');
+                }
+                if (msg.includes('about') || msg.includes('who are') || msg.includes('your story') || msg.includes('expertise')) {
+                    return this.getRandomResponse('about');
+                }
+                if (msg.includes('stats') || msg.includes('achievements') || msg.includes('success rate') || msg.includes('how many patients')) {
+                    return this.getRandomResponse('stats');
+                }
+
+                return this.getRandomResponse('default');
+            }
+
+            getRandomResponse(category) {
+                const responses = this.responses[category] || this.responses.default;
+                return responses[Math.floor(Math.random() * responses.length)];
+            }
+
+            addMessage(text, sender) {
+                const messageDiv = document.createElement('div');
+                messageDiv.className = `message ${sender}`;
+
+                const contentDiv = document.createElement('div');
+                contentDiv.className = 'message-content';
+                contentDiv.textContent = text;
+
+                messageDiv.appendChild(contentDiv);
+                this.chatbotMessages.appendChild(messageDiv);
+                this.chatbotMessages.scrollTop = this.chatbotMessages.scrollHeight;
+            }
+
+            showTyping() {
+                this.typingIndicator.style.display = 'block';
+                this.chatbotMessages.scrollTop = this.chatbotMessages.scrollHeight;
+            }
+
+            hideTyping() {
+                this.typingIndicator.style.display = 'none';
+            }
+
+            delay(ms) {
+                return new Promise(resolve => setTimeout(resolve, ms));
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            new AyurSutraChatbot();
+        });
+    </script>
+</body>
+</html>
+
+
+

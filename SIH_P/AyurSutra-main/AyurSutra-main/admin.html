@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AyurSutra - Admin Dashboard</title>
+  <link rel="stylesheet" href="admin.css">
+</head>
+
+<body>
+
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="logo">
+      <img src="pic1.png" alt="AyurSutra Logo" />
+    </div>
+    <nav>
+      <a href="#dashboard" class="active">Dashboard</a>
+      <a href="#appointments">Appointments</a>
+      <a href="#doctors">Doctors</a>
+      <a href="#patients">Patients</a>
+      <a href="#emergencies">Emergencies</a>
+      <a href="#feedback">Feedback</a>
+    </nav>
+    <button id="logoutBtn" class="logout">Log Out</button>
+  </aside>
+
+  <!-- Main content -->
+  <main class="main">
+    <header class="topbar">
+      <h1>Admin Dashboard</h1>
+    </header>
+
+    <!-- Stats -->
+    <section id="dashboard" class="stats">
+      <div class="card stat-card">
+        <h3>Total Patients</h3>
+        <p id="stat-patients">0</p>
+      </div>
+      <div class="card stat-card">
+        <h3>Total Doctors</h3>
+        <p id="stat-doctors">0</p>
+      </div>
+      <div class="card stat-card">
+        <h3>Total Appointments</h3>
+        <p id="stat-appointments">0</p>
+      </div>
+      <div class="card stat-card danger">
+        <h3>Pending Emergencies</h3>
+        <p id="stat-emergencies">0</p>
+      </div>
+    </section>
+
+    <!-- Manage Appointments -->
+    <section id="appointments" class="card section">
+      <h2>Manage Appointments</h2>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Patient</th>
+              <th>Therapy</th>
+              <th>Date</th>
+              <th>Time</th>
+              <th>Practitioner</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="appointments-list">
+            <tr>
+              <td colspan="7">Loading appointments...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Doctors -->
+    <section id="doctors" class="card section">
+      <h2>Doctors</h2>
+      <div id="doctors-list" class="grid"></div>
+    </section>
+
+    <!-- Patients -->
+    <section id="patients" class="card section">
+      <h2>Patients</h2>
+      <div id="patients-list" class="list"></div>
+    </section>
+
+    <!-- Emergencies -->
+    <!-- Emergencies -->
+    <section id="emergencies" class="card section">
+      <h2>Emergencies</h2>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Patient</th>
+              <th>Issue</th>
+              <th>Reported At</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="emergencies-list">
+            <tr>
+              <td colspan="5">Loading emergencies...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Feedback -->
+    <section id="feedback" class="card section">
+      <h2>Feedback</h2>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Patient</th>
+              <th>Rating</th>
+              <th>Feedback</th>
+              <th>Date</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="feedback-list">
+            <tr>
+              <td colspan="4">Loading feedback...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+
+  </main>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const links = document.querySelectorAll(".sidebar nav a");
+      const sections = document.querySelectorAll(".section, .stats");
+
+      // Show dashboard by default
+      document.getElementById("dashboard").classList.add("active");
+
+      links.forEach(link => {
+        link.addEventListener("click", (e) => {
+          e.preventDefault();
+
+          // Remove active state from links
+          links.forEach(l => l.classList.remove("active"));
+          link.classList.add("active");
+
+          // Hide all sections
+          sections.forEach(section => section.classList.remove("active"));
+
+          // Show the section matching the clicked link
+          const targetId = link.getAttribute("href").substring(1);
+          document.getElementById(targetId).classList.add("active");
+        });
+      });
+    });
+  </script>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.4.0/firebase-app.js";
+    import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.4.0/firebase-auth.js";
+
+    const app = initializeApp({
+      apiKey: "AIzaSyC6gvn7RRTxlFLN9kqMzrn3hS26b9vCMYM",
+      authDomain: "ayursutra-f90d2.firebaseapp.com",
+      projectId: "ayursutra-f90d2",
+      storageBucket: "ayursutra-f90d2.appspot.com",
+      messagingSenderId: "1014791978312",
+      appId: "1:1014791978312:web:938b6861c94f0a3a81477d",
+      measurementId: "G-Y0CDSS5NWD"
+    });
+    window.auth = getAuth(app);
+
+    onAuthStateChanged(window.auth, (user) => {
+      if (!user) { window.location.href = 'loginup.html'; }
+    });
+  </script>
+  <script type="module" src="admin.js"></script>
+
+</body>
+
+</html>
