@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Register</h2>
+<form method="post" class="form" onsubmit="return validateRegister(event)">
+  <label>Name<input type="text" name="name" required></label>
+  <label>Email<input type="email" name="email" required></label>
+  <label>Password<input type="password" name="password" minlength="5" required></label>
+  <label>Role
+    <select name="role" required>
+      <option value="patient">Patient</option>
+      <option value="doctor">Doctor</option>
+      <option value="staff">Staff</option>
+    </select>
+  </label>
+  <button class="btn" type="submit">Create Account</button>
+</form>
+<div id="reg-error" class="modal hidden">
+  <div class="modal-body">
+    <p id="reg-error-text"></p>
+    <button class="btn" onclick="closeModal()">OK</button>
+  </div>
+</div>
+{% endblock %} 

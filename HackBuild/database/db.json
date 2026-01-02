@@ -1,0 +1,193 @@
+{
+  "users": [
+    {
+      "id": "a7616cbd-fc0c-4721-aa9b-f8b7013d7805",
+      "role": "patient",
+      "name": "Rahul Sharma",
+      "email": "rahul@example.com",
+      "password": "$2b$12$g4ciRl5Vpn.vnXIBscGPSumSkRLBO52ls4wIw0zOWRbQfP1Oll08W"
+    },
+    {
+      "id": "9ffd490b-5065-43fc-8492-1cd4e6ab45dd",
+      "role": "patient",
+      "name": "Ananya Gupta",
+      "email": "ananya@example.com",
+      "password": "$2b$12$H28LcOI11s1tq0I4h8jU6uYQH0N8qwTyxL8YWvNy3sUofR58yY46m"
+    },
+    {
+      "id": "a1224e8e-1920-449f-9348-a33552a238df",
+      "role": "patient",
+      "name": "Vikram Singh",
+      "email": "vikram@example.com",
+      "password": "$2b$12$3kZSpVWPW7PSM5YATQDKCuu.5QRzQfLHjKmFqbH4V27TrRgXpGdJ."
+    },
+    {
+      "id": "a71d0084-26be-48f8-9995-72b50fdb075f",
+      "role": "patient",
+      "name": "Sneha Kapoor",
+      "email": "sneha@example.com",
+      "password": "$2b$12$iWq.SfeHVCiDPO61HcUjI.70L/zNK41t3g1LHtyPOcSwLJwii/0ZK"
+    },
+    {
+      "id": "0488fbf2-d043-453e-82a9-8d4b59bc59ee",
+      "role": "patient",
+      "name": "Aarav Patel",
+      "email": "aarav@example.com",
+      "password": "$2b$12$RZtqWUDIE4AngnMvqMT..ub9EWqvV0xnjKcLaNopF26xp4CPvVose"
+    },
+    {
+      "id": "3bf46e04-a3b7-4713-9a47-70e6282b69fc",
+      "role": "patient",
+      "name": "Ishita Verma",
+      "email": "ishita@example.com",
+      "password": "$2b$12$Uozp5G8996YVG3GyqKFHlOr8Ls4DZ43jgrFe/ddb.x05Yww/wZPmm"
+    },
+    {
+      "id": "212199ac-1a88-4754-b27a-5f28e4e859d7",
+      "role": "doctor",
+      "name": "Dr. Mehta",
+      "email": "mehta@example.com",
+      "password": "$2b$12$7ft7a9ZwTGVsgX3c/dNaM.61rEGJP6fHBZRt20JkEOubUxZDZXcO.",
+      "specialization": "Cardiologist"
+    },
+    {
+      "id": "c35331b5-f09f-4f39-9f6c-b2cf50f90335",
+      "role": "doctor",
+      "name": "Dr. Iyer",
+      "email": "iyer@example.com",
+      "password": "$2b$12$q7gDlXi.gTEkBdW8mD9qYOsdb5XPgzIqWqg0nijjtfzqfwK4Id5fC",
+      "specialization": "Dermatologist"
+    },
+    {
+      "id": "12768081-508a-44ed-ab81-71a8b15136d9",
+      "name": "Suresh Kumar",
+      "email": "suresh@example.com",
+      "password": "$2b$12$g7rEw5xSUFDwFHhvd1V09eLg3oXufRF56dtL/dyFQFycYw3MiH18q",
+      "role": "staff",
+      "assigned_to": "212199ac-1a88-4754-b27a-5f28e4e859d7"
+    },
+    {
+      "id": "be793878-0ea8-4df6-8d8d-5fe85a2c868f",
+      "name": "Pooja Nair",
+      "email": "pooja@example.com",
+      "password": "$2b$12$MxBRSrcbi64A5OxBdu0B5OTA941kK2PNxuFlBR8/easXRC0ANAmoO",
+      "role": "staff",
+      "assigned_to": "c35331b5-f09f-4f39-9f6c-b2cf50f90335"
+    },
+    {
+      "id": "285f0704-24f9-43be-a5eb-4ce3c8a2116a",
+      "name": "Clinic Admin",
+      "email": "admin@bookmydoc.local",
+      "password": "$2b$12$1FOeKFlfTYtdOR.GsMj/geOlztld8uxvdBbfTIzetv2HSz6MJuULu",
+      "role": "admin"
+    },
+    {
+      "id": "7845379f-8bd4-44c2-813c-147cb32fff02",
+      "role": "doctor",
+      "name": "john smith",
+      "email": "John@gmail.com",
+      "password": "$2b$12$nradrceViKzzekY08oa3l.YkTiztayULKxPD1RdEg1bHEFR/f3Av2"
+    },
+    {
+      "id": "3789fcbf-0de8-408b-bad1-32b6cd58c9c3",
+      "role": "patient",
+      "name": "xyz",
+      "email": "ABCD@GMAI.COM",
+      "password": "$2b$12$ekW8PSUU2g0iXbepqZPSoOKLFoGeM5/DlzeyoOZqNQcEvVLyj0LiS"
+    },
+    {
+      "id": "a947e667-fbe2-4959-9259-cc707fc027ac",
+      "role": "staff",
+      "name": "KIRTI",
+      "email": "ERGEV@GMAIL.COM",
+      "password": "$2b$12$tcLyW4hIlsEplqtHhtl45.FTu4ZMIrCd3/AXLsXOnl8A1ZVf.oX8i",
+      "assigned_to": null
+    }
+  ],
+  "schedules": [
+    {
+      "id": "363c62c9-1f17-4216-bde3-cf034c1cad6e",
+      "doctor_id": "212199ac-1a88-4754-b27a-5f28e4e859d7",
+      "day": "Mon",
+      "start": "10:00",
+      "end": "14:00"
+    },
+    {
+      "id": "dd9d0c85-6484-4e4a-8a48-b3632cda06a9",
+      "doctor_id": "212199ac-1a88-4754-b27a-5f28e4e859d7",
+      "day": "Tue",
+      "start": "10:00",
+      "end": "14:00"
+    },
+    {
+      "id": "2875a2e2-49d9-4b75-aac5-bd27e714fe91",
+      "doctor_id": "212199ac-1a88-4754-b27a-5f28e4e859d7",
+      "day": "Wed",
+      "start": "10:00",
+      "end": "14:00"
+    },
+    {
+      "id": "3b7a1f60-9a18-4aec-9069-a924a0bd19b7",
+      "doctor_id": "212199ac-1a88-4754-b27a-5f28e4e859d7",
+      "day": "Thu",
+      "start": "10:00",
+      "end": "14:00"
+    },
+    {
+      "id": "e63a441a-8669-4aae-b11a-6ddfa2fcbee3",
+      "doctor_id": "212199ac-1a88-4754-b27a-5f28e4e859d7",
+      "day": "Fri",
+      "start": "10:00",
+      "end": "14:00"
+    },
+    {
+      "id": "a896cc50-4811-417f-ba62-1be7c3046990",
+      "doctor_id": "c35331b5-f09f-4f39-9f6c-b2cf50f90335",
+      "day": "Tue",
+      "start": "16:00",
+      "end": "20:00"
+    },
+    {
+      "id": "017ba010-9d29-4d50-a289-df1966d8cdea",
+      "doctor_id": "c35331b5-f09f-4f39-9f6c-b2cf50f90335",
+      "day": "Wed",
+      "start": "16:00",
+      "end": "20:00"
+    },
+    {
+      "id": "d750c95d-ccaf-45f0-8635-50e86c666e3e",
+      "doctor_id": "c35331b5-f09f-4f39-9f6c-b2cf50f90335",
+      "day": "Thu",
+      "start": "16:00",
+      "end": "20:00"
+    },
+    {
+      "id": "82a75231-1ba9-452c-94ff-581b789c3365",
+      "doctor_id": "c35331b5-f09f-4f39-9f6c-b2cf50f90335",
+      "day": "Fri",
+      "start": "16:00",
+      "end": "20:00"
+    },
+    {
+      "id": "296ec6a8-b40f-4cf0-bec5-8cf1fef9d480",
+      "doctor_id": "c35331b5-f09f-4f39-9f6c-b2cf50f90335",
+      "day": "Sat",
+      "start": "16:00",
+      "end": "20:00"
+    }
+  ],
+  "appointments": [
+    {
+      "id": "264ea97d-8080-48c5-afb4-473a8f503e43",
+      "patient_id": "3789fcbf-0de8-408b-bad1-32b6cd58c9c3",
+      "doctor_id": "212199ac-1a88-4754-b27a-5f28e4e859d7",
+      "start_ts": "2025-08-16T13:30:00+05:30",
+      "duration_min": 10,
+      "symptoms": "COLD",
+      "status": "booked",
+      "prescription": null
+    }
+  ],
+  "bills": [],
+  "rewards": []
+}

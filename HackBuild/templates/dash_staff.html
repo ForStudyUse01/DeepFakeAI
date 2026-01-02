@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Staff Dashboard (Doctor: {{ doctor.name }})</h2>
+<table class="table">
+  <tr><th>Patient</th><th>Start</th><th>Status</th><th>Actions</th></tr>
+  {% for a in appts %}
+  <tr>
+    <td>{{ a.patient_id }}</td>
+    <td>{{ a.start_ts }}</td>
+    <td>{{ a.status }}</td>
+    <td>
+      <form method="post" action="/workflow/arrival/{{ a.id }}" style="display:inline"><button class="btn tiny" type="submit">Arrived</button></form>
+      <form method="post" action="/workflow/billing/{{ a.id }}" style="display:inline">
+        <input name="amount" type="number" min="0" step="1" placeholder="Amount ₹" required>
+        <button class="btn tiny" type="submit">Bill + Rewards</button>
+      </form>
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %} 

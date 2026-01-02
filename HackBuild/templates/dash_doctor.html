@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Doctor Dashboard</h2>
+<table class="table">
+  <tr><th>Patient</th><th>Start</th><th>Status</th><th>Actions</th></tr>
+  {% for a in appts %}
+  <tr>
+    <td>{{ a.patient_id }}</td>
+    <td>{{ a.start_ts }}</td>
+    <td>{{ a.status }}</td>
+    <td>
+      <form method="post" action="/workflow/checkup-start/{{ a.id }}" style="display:inline"><button class="btn tiny" type="submit">Start</button></form>
+      <form method="post" action="/workflow/checkup-done/{{ a.id }}" style="display:inline"><button class="btn tiny" type="submit">Finish</button></form>
+      <form method="post" action="/workflow/prescription/{{ a.id }}" style="display:inline">
+        <input name="prescription_text" placeholder="Prescription" required>
+        <button class="btn tiny" type="submit">Upload Rx</button>
+      </form>
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %} 

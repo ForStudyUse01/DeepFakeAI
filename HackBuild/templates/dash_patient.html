@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Patient Dashboard</h2>
+<p>Hello, {{ current_user.name }}. Rewards: <strong>{{ rewards.points }}</strong> points</p>
+<h3>Your Appointments</h3>
+<table class="table">
+  <tr><th>Doctor</th><th>Start (IST)</th><th>Status</th><th>Actions</th></tr>
+  {% for a in appts %}
+  <tr>
+    <td>{{ a.doctor_id }}</td>
+    <td>{{ a.start_ts }}</td>
+    <td>{{ a.status }}</td>
+    <td>{% if a.prescription %}<a class="btn tiny" href="/prescription/download/{{ a.id }}">Download Rx</a>{% endif %}</td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %} 

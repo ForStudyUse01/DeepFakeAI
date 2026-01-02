@@ -1,0 +1,388 @@
+/* Custom CSS for BookMyDoc App */
+
+/* Main container styling */
+.main .block-container {
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+    background-color: #f0f8f0; /* Light green background */
+}
+
+/* Body background */
+body {
+    background-color: #e8f5e8; /* Lighter green for body */
+}
+
+/* Header styling */
+.main-header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 2rem;
+    border-radius: 15px;
+    margin-bottom: 2rem;
+    text-align: center;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+}
+
+.main-header h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.main-header p {
+    font-size: 1.1rem;
+    opacity: 0.9;
+}
+
+/* Card styling */
+.custom-card {
+    background: #f8fffa; /* Very light green background */
+    border-radius: 15px;
+    padding: 1.5rem;
+    margin: 1rem 0;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    border: 1px solid #d0e8d0; /* Light green border */
+    transition: all 0.3s ease;
+}
+
+.custom-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+    background: #f0fff0; /* Slightly darker on hover */
+}
+
+/* Button styling */
+.stButton > button {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    border-radius: 25px;
+    padding: 0.5rem 2rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+}
+
+.stButton > button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+}
+
+/* Secondary button */
+.stButton > button[data-baseweb="button"] {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+}
+
+/* Success button */
+.stButton > button[data-testid="baseButton-secondary"] {
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+}
+
+/* Form styling */
+.stTextInput > div > div > input {
+    border-radius: 10px;
+    border: 2px solid #d0e8d0; /* Light green border */
+    padding: 0.75rem;
+    transition: all 0.3s ease;
+    background-color: #f8fffa; /* Light green background */
+}
+
+.stTextInput > div > div > input:focus {
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    background-color: white;
+}
+
+/* Selectbox styling */
+.stSelectbox > div > div {
+    border-radius: 10px;
+    border: 2px solid #d0e8d0; /* Light green border */
+    background-color: #f8fffa; /* Light green background */
+}
+
+/* Date input styling */
+.stDateInput > div > div > input {
+    border-radius: 10px;
+    border: 2px solid #d0e8d0; /* Light green border */
+    background-color: #f8fffa; /* Light green background */
+}
+
+/* Time input styling */
+.stTimeInput > div > div > input {
+    border-radius: 10px;
+    border: 2px solid #d0e8d0; /* Light green border */
+    background-color: #f8fffa; /* Light green background */
+}
+
+/* Textarea styling */
+.stTextArea > div > div > textarea {
+    border-radius: 10px;
+    border: 2px solid #d0e8d0; /* Light green border */
+    padding: 0.75rem;
+    background-color: #f8fffa; /* Light green background */
+}
+
+/* Success message styling */
+.success-message {
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    color: white;
+    padding: 1rem;
+    border-radius: 10px;
+    margin: 1rem 0;
+    text-align: center;
+    font-weight: 600;
+}
+
+/* Error message styling */
+.error-message {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    color: white;
+    padding: 1rem;
+    border-radius: 10px;
+    margin: 1rem 0;
+    text-align: center;
+    font-weight: 600;
+}
+
+/* Info message styling */
+.info-message {
+    background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+    color: #333;
+    padding: 1rem;
+    border-radius: 10px;
+    margin: 1rem 0;
+    text-align: center;
+    font-weight: 600;
+}
+
+/* Dashboard metrics */
+.metric-card {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 1.5rem;
+    border-radius: 15px;
+    text-align: center;
+    margin: 0.5rem;
+}
+
+.metric-card h3 {
+    font-size: 2rem;
+    font-weight: 700;
+    margin: 0;
+}
+
+.metric-card p {
+    margin: 0.5rem 0 0 0;
+    opacity: 0.9;
+}
+
+/* Appointment card */
+.appointment-card {
+    background: #f8fffa; /* Light green background */
+    border-radius: 15px;
+    padding: 1.5rem;
+    margin: 1rem 0;
+    border-left: 5px solid #667eea;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+.appointment-card.confirmed {
+    border-left-color: #4facfe;
+}
+
+.appointment-card.completed {
+    border-left-color: #00f2fe;
+}
+
+.appointment-card.cancelled {
+    border-left-color: #f5576c;
+}
+
+/* Queue status */
+.queue-status {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.queue-status.waiting {
+    background: #fff3cd;
+    color: #856404;
+}
+
+.queue-status.in-progress {
+    background: #d1ecf1;
+    color: #0c5460;
+}
+
+.queue-status.completed {
+    background: #d4edda;
+    color: #155724;
+}
+
+/* Doctor profile */
+.doctor-profile {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 2rem;
+    border-radius: 15px;
+    text-align: center;
+    margin: 1rem 0;
+}
+
+.doctor-profile img {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    margin-bottom: 1rem;
+    border: 4px solid white;
+}
+
+/* Staff dashboard */
+.staff-dashboard {
+    background: #f8fffa; /* Light green background */
+    border-radius: 15px;
+    padding: 1.5rem;
+    margin: 1rem 0;
+    border: 1px solid #d0e8d0; /* Light green border */
+}
+
+/* Admin panel */
+.admin-panel {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    color: white;
+    padding: 1.5rem;
+    border-radius: 15px;
+    margin: 1rem 0;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .main-header h1 {
+        font-size: 2rem;
+    }
+    
+    .main-header p {
+        font-size: 1rem;
+    }
+    
+    .custom-card {
+        padding: 1rem;
+        margin: 0.5rem 0;
+    }
+    
+    .metric-card {
+        margin: 0.25rem;
+        padding: 1rem;
+    }
+}
+
+/* Loading animation */
+.loading-spinner {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 3px solid #f3f3f3;
+    border-top: 3px solid #667eea;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Navigation tabs */
+.stTabs > div > div > div > div {
+    background: #f8fffa; /* Light green background */
+    border-radius: 10px;
+    padding: 0.5rem;
+}
+
+.stTabs > div > div > div > div > button {
+    border-radius: 8px;
+    margin: 0 0.25rem;
+}
+
+/* Data table styling */
+.dataframe {
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    background-color: #f8fffa; /* Light green background */
+}
+
+/* Chart container */
+.chart-container {
+    background: #f8fffa; /* Light green background */
+    border-radius: 15px;
+    padding: 1.5rem;
+    margin: 1rem 0;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+/* Footer */
+.footer {
+    text-align: center;
+    padding: 2rem;
+    color: #666;
+    font-size: 0.9rem;
+    background-color: #e8f5e8; /* Light green background */
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #667eea;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #5a6fd8;
+}
+
+/* Streamlit specific overrides for better visibility */
+.stApp {
+    background-color: #e8f5e8; /* Light green background */
+}
+
+.stMarkdown {
+    background-color: transparent;
+}
+
+/* Text color improvements for better readability */
+.stMarkdown p, .stMarkdown li, .stMarkdown h1, .stMarkdown h2, .stMarkdown h3, .stMarkdown h4, .stMarkdown h5, .stMarkdown h6 {
+    color: #2c3e50; /* Dark blue-gray for better contrast */
+}
+
+/* Form labels and text */
+.stTextInput label, .stSelectbox label, .stDateInput label, .stTimeInput label, .stTextArea label {
+    color: #2c3e50; /* Dark blue-gray for better contrast */
+    font-weight: 600;
+}
+
+/* Sidebar improvements */
+.sidebar .sidebar-content {
+    background-color: #2c3e50; /* Dark sidebar */
+}
+
+/* Main content area background */
+.main .block-container {
+    background-color: #f0f8f0; /* Light green background */
+}
+
+/* Card content text */
+.custom-card p, .custom-card h1, .custom-card h2, .custom-card h3, .custom-card h4, .custom-card h5, .custom-card h6 {
+    color: #2c3e50; /* Dark blue-gray for better contrast */
+} 

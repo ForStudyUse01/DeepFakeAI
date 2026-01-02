@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Live Queue</h2>
+<p>Approx wait: {{ queue.approx_wait_min }} minutes</p>
+<ul>
+  {% for i in queue.items %}
+  <li>{{ i.patient_id }} — {{ i.status }} — starts {{ i.start_ts }}</li>
+  {% endfor %}
+</ul>
+{% endblock %} 

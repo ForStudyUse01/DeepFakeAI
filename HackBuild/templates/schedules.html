@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Doctor Schedules</h2>
+<div class="grid">
+  {% for d in doctors %}
+  <div class="card">
+    <h3>{{ d.name }} — {{ d.specialization }}</h3>
+    <ul>
+      {% for s in d.schedule %}
+        <li>{{ s.day }}: {{ s.start }} - {{ s.end }}</li>
+      {% endfor %}
+    </ul>
+    {% if current_user.role=='patient' %}
+    <form method="post" action="/appointments/book" class="form small">
+      <input type="hidden" name="doctor_id" value="{{ d.id }}">
+      <label>Date <input type="date" name="date" required></label>
+      <label>Time <input type="time" name="time" required></label>
+      <label>Symptoms <input type="text" name="symptoms" placeholder="e.g., chest pain"></label>
+      <button class="btn" type="submit">Book</button>
+    </form>
+    <form onsubmit="return mlSuggest(event, '{{ d.id }}')" class="form small">
+      <label>Get suggestions by symptoms <input id="symp-{{ d.id }}" type="text" placeholder="Type symptoms" /></label>
+      <button class="btn outline" type="submit">Suggest</button>
+      <div id="rec-{{ d.id }}" class="suggest"></div>
+    </form>
+    {% endif %}
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+async function mlSuggest(e, did){
+  e.preventDefault();
+  const v = document.getElementById('symp-'+did).value;
+  const r = await fetch('/ml/recommend',{method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body: new URLSearchParams({symptoms:v})});
+  const j = await r.json();
+  document.getElementById('rec-'+did).innerText = j.recommendations.map(x=>`${x.specialization} (${x.score})`).join(', ');
+  return false;
+}
+</script>
+{% endblock %} 

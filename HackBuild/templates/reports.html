@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Analytics</h2>
+<div class="grid">
+  {% for c in charts %}
+    <div class="card"><img src="{{ c }}" style="width:100%"/></div>
+  {% endfor %}
+</div>
+{% endblock %} 

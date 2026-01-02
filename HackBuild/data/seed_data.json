@@ -1,0 +1,203 @@
+{
+  "users": {
+    "patients": [
+      {
+        "id": "P001",
+        "name": "Rahul Sharma",
+        "email": "rahul@example.com",
+        "password": "12345",
+        "phone": "+91-9876543210",
+        "age": 28,
+        "gender": "Male",
+        "reward_points": 150,
+        "created_at": "2024-01-01T00:00:00"
+      },
+      {
+        "id": "P002",
+        "name": "Ananya Gupta",
+        "email": "ananya@example.com",
+        "password": "12345",
+        "phone": "+91-9876543211",
+        "age": 32,
+        "gender": "Female",
+        "reward_points": 200,
+        "created_at": "2024-01-02T00:00:00"
+      },
+      {
+        "id": "P003",
+        "name": "Rohan Verma",
+        "email": "rohan@example.com",
+        "password": "12345",
+        "phone": "+91-9876543212",
+        "age": 25,
+        "gender": "Male",
+        "reward_points": 75,
+        "created_at": "2024-01-03T00:00:00"
+      },
+      {
+        "id": "P004",
+        "name": "Sneha Kapoor",
+        "email": "sneha@example.com",
+        "password": "12345",
+        "phone": "+91-9876543213",
+        "age": 29,
+        "gender": "Female",
+        "reward_points": 300,
+        "created_at": "2024-01-04T00:00:00"
+      },
+      {
+        "id": "P005",
+        "name": "Aarav Joshi",
+        "email": "aarav@example.com",
+        "password": "12345",
+        "phone": "+91-9876543214",
+        "age": 35,
+        "gender": "Male",
+        "reward_points": 125,
+        "created_at": "2024-01-05T00:00:00"
+      }
+    ],
+    "doctors": [
+      {
+        "id": "D001",
+        "name": "Dr. Mehta",
+        "email": "mehta@example.com",
+        "password": "12345",
+        "phone": "+91-9876543220",
+        "specialization": "Cardiologist",
+        "experience": 15,
+        "qualification": "MBBS, MD (Cardiology)",
+        "consultation_fee": 1500,
+        "created_at": "2024-01-01T00:00:00"
+      },
+      {
+        "id": "D002",
+        "name": "Dr. Iyer",
+        "email": "iyer@example.com",
+        "password": "12345",
+        "phone": "+91-9876543221",
+        "specialization": "Dermatologist",
+        "experience": 12,
+        "qualification": "MBBS, MD (Dermatology)",
+        "consultation_fee": 1200,
+        "created_at": "2024-01-02T00:00:00"
+      }
+    ],
+    "staff": [
+      {
+        "id": "S001",
+        "name": "Suresh Kumar",
+        "email": "suresh@example.com",
+        "password": "12345",
+        "phone": "+91-9876543230",
+        "role": "Receptionist",
+        "doctor_id": "D001",
+        "created_at": "2024-01-01T00:00:00"
+      },
+      {
+        "id": "S002",
+        "name": "Pooja Nair",
+        "email": "pooja@example.com",
+        "password": "12345",
+        "phone": "+91-9876543231",
+        "role": "Nurse",
+        "doctor_id": "D002",
+        "created_at": "2024-01-02T00:00:00"
+      }
+    ],
+    "admin": {
+      "id": "A001",
+      "name": "Admin",
+      "email": "admin@bookmydoc.com",
+      "password": "admin123",
+      "role": "Super Admin"
+    }
+  },
+  "schedules": [
+    {
+      "doctor_id": "D001",
+      "day": "Monday",
+      "start_time": "10:00",
+      "end_time": "14:00",
+      "max_patients": 20
+    },
+    {
+      "doctor_id": "D001",
+      "day": "Tuesday",
+      "start_time": "10:00",
+      "end_time": "14:00",
+      "max_patients": 20
+    },
+    {
+      "doctor_id": "D001",
+      "day": "Wednesday",
+      "start_time": "10:00",
+      "end_time": "14:00",
+      "max_patients": 20
+    },
+    {
+      "doctor_id": "D001",
+      "day": "Thursday",
+      "start_time": "10:00",
+      "end_time": "14:00",
+      "max_patients": 20
+    },
+    {
+      "doctor_id": "D001",
+      "day": "Friday",
+      "start_time": "10:00",
+      "end_time": "14:00",
+      "max_patients": 20
+    },
+    {
+      "doctor_id": "D002",
+      "day": "Tuesday",
+      "start_time": "16:00",
+      "end_time": "20:00",
+      "max_patients": 15
+    },
+    {
+      "doctor_id": "D002",
+      "day": "Wednesday",
+      "start_time": "16:00",
+      "end_time": "20:00",
+      "max_patients": 15
+    },
+    {
+      "doctor_id": "D002",
+      "day": "Thursday",
+      "start_time": "16:00",
+      "end_time": "20:00",
+      "max_patients": 15
+    },
+    {
+      "doctor_id": "D002",
+      "day": "Friday",
+      "start_time": "16:00",
+      "end_time": "20:00",
+      "max_patients": 15
+    },
+    {
+      "doctor_id": "D002",
+      "day": "Saturday",
+      "start_time": "16:00",
+      "end_time": "20:00",
+      "max_patients": 15
+    }
+  ],
+  "appointments": [],
+  "prescriptions": [],
+  "bills": [],
+  "symptoms_data": {
+    "symptoms": [
+      "fever", "cough", "headache", "chest pain", "shortness of breath",
+      "skin rash", "itching", "acne", "hair loss", "nail problems",
+      "high blood pressure", "irregular heartbeat", "swelling", "fatigue",
+      "dizziness", "nausea", "vomiting", "diarrhea", "constipation"
+    ],
+    "specializations": {
+      "Cardiologist": ["chest pain", "shortness of breath", "high blood pressure", "irregular heartbeat", "swelling", "fatigue", "dizziness"],
+      "Dermatologist": ["skin rash", "itching", "acne", "hair loss", "nail problems"]
+    }
+  }
+} 
