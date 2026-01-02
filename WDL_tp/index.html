@@ -1,0 +1,1237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillBridge - Your Career Journey Starts Here</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+       
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --secondary: #ec4899;
+            --accent: #10b981;
+            --dark: #0f172a;
+            --dark-secondary: #1e293b;
+            --light: #f8fafc;
+            --text: #64748b;
+            --text-dark: #334155;
+        }
+       
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+       
+        .glass {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+        }
+       
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+       
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 15px 0;
+            transition: all 0.3s ease;
+        }
+       
+        .navbar.scrolled {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+       
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+       
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: white;
+            text-decoration: none;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+       
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+       
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+       
+        .nav-links a:hover {
+            color: var(--secondary);
+            transform: translateY(-2px);
+        }
+       
+        .auth-buttons {
+            display: flex;
+            gap: 15px;
+        }
+       
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+       
+        .btn-primary {
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            color: white;
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+        }
+       
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(99, 102, 241, 0.4);
+        }
+       
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+       
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-2px);
+        }
+       
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+       
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            z-index: 2;
+        }
+       
+        .hero-text h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: white;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+       
+        .hero-text .highlight {
+            background: linear-gradient(45deg, var(--secondary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+       
+        .hero-text p {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 30px;
+        }
+       
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            margin-top: 40px;
+        }
+       
+        .hero-visual {
+            position: relative;
+            height: 500px;
+        }
+       
+        #threejs-container {
+            width: 100%;
+            height: 100%;
+            border-radius: 20px;
+        }
+       
+        /* Floating Particles */
+        .particle {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+       
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+        }
+       
+        /* Sections */
+        .section {
+            padding: 100px 0;
+            position: relative;
+        }
+       
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+       
+        .section-header h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 15px;
+        }
+       
+        .section-header p {
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.7);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+       
+        /* Features Grid */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+       
+        .feature-card {
+            padding: 40px 30px;
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+       
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+       
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 20px;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: white;
+        }
+       
+        .feature-card h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: white;
+            margin-bottom: 15px;
+        }
+       
+        .feature-card p {
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.6;
+        }
+       
+        /* Quiz Section */
+        .quiz-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 50px;
+            border-radius: 20px;
+        }
+       
+        .quiz-step {
+            display: none;
+            animation: fadeInUp 0.6s ease-out;
+        }
+       
+        .quiz-step.active {
+            display: block;
+        }
+       
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            margin-bottom: 40px;
+            overflow: hidden;
+        }
+       
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            transition: width 0.5s ease;
+            border-radius: 10px;
+        }
+       
+        .question {
+            margin-bottom: 30px;
+        }
+       
+        .question h3 {
+            font-size: 1.5rem;
+            color: white;
+            margin-bottom: 20px;
+        }
+       
+        .options {
+            display: grid;
+            gap: 15px;
+        }
+       
+        .option {
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid transparent;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: white;
+        }
+       
+        .option:hover, .option.selected {
+            border-color: var(--secondary);
+            background: rgba(236, 72, 153, 0.1);
+            transform: translateX(10px);
+        }
+       
+        /* Dashboard */
+        .dashboard {
+            display: none;
+            padding: 120px 0 60px;
+        }
+       
+        .dashboard.active {
+            display: block;
+        }
+       
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+            margin-top: 40px;
+        }
+       
+        .dashboard-main {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+       
+        .dashboard-card {
+            padding: 30px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+       
+        .dashboard-card h3 {
+            color: white;
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+        }
+       
+        .career-suggestion {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.2), rgba(236, 72, 153, 0.2));
+            padding: 30px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+       
+        .career-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 10px;
+        }
+       
+        .career-match {
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+       
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+       
+        .skill-tag {
+            padding: 5px 12px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            font-size: 0.8rem;
+            color: white;
+        }
+       
+        /* Chart Container */
+        .chart-container {
+            position: relative;
+            height: 300px;
+            margin: 20px 0;
+        }
+       
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+           
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+           
+            .hero-text h1 {
+                font-size: 2.5rem;
+            }
+           
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+           
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+       
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+       
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+       
+        .animate-on-scroll.animated {
+            opacity: 1;
+            transform: translateY(0);
+        }
+       
+        /* Hide sections initially */
+        .quiz-section, .dashboard {
+            display: none;
+        }
+       
+        .quiz-section.active, .dashboard.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <a href="#" class="logo">SkillBridge</a>
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+                <div class="auth-buttons" id="auth-buttons">
+                    <a href="#" class="btn btn-secondary" onclick="showLogin()">Login</a>
+                    <a href="#" class="btn btn-primary" onclick="showSignup()">Sign Up</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero-section">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>Discover Your <span class="highlight">Perfect Career</span> Path</h1>
+                    <p>AI-powered career guidance platform that helps you navigate your professional journey with personalized recommendations, skill assessments, and curated learning resources.</p>
+                    <div class="hero-buttons">
+                        <button class="btn btn-primary" onclick="startQuiz()">Take Career Quiz</button>
+                        <button class="btn btn-secondary" onclick="exploreFeatures()">Explore Features</button>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div id="threejs-container"></div>
+                </div>
+            </div>
+        </div>
+       
+        <!-- Floating Particles -->
+        <div class="particle" style="top: 20%; left: 10%; width: 6px; height: 6px; animation-delay: 0s;"></div>
+        <div class="particle" style="top: 50%; right: 15%; width: 8px; height: 8px; animation-delay: 1s;"></div>
+        <div class="particle" style="bottom: 30%; left: 20%; width: 4px; height: 4px; animation-delay: 2s;"></div>
+        <div class="particle" style="top: 70%; right: 25%; width: 5px; height: 5px; animation-delay: 3s;"></div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="section" id="features">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <h2>Powerful Features for Your Success</h2>
+                <p>Everything you need to discover, plan, and achieve your career goals</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card glass animate-on-scroll">
+                    <div class="feature-icon">🎯</div>
+                    <h3>Smart Career Matching</h3>
+                    <p>AI-powered quiz analyzes your interests, skills, and preferences to suggest perfect career matches with high accuracy.</p>
+                </div>
+                <div class="feature-card glass animate-on-scroll">
+                    <div class="feature-icon">📊</div>
+                    <h3>Skill Gap Analysis</h3>
+                    <p>Visual radar charts show exactly where you stand and what skills you need to develop for your dream career.</p>
+                </div>
+                <div class="feature-card glass animate-on-scroll">
+                    <div class="feature-icon">🗺️</div>
+                    <h3>Career Roadmaps</h3>
+                    <p>Step-by-step visual guides showing the exact path from where you are to where you want to be.</p>
+                </div>
+                <div class="feature-card glass animate-on-scroll">
+                    <div class="feature-icon">📚</div>
+                    <h3>Curated Resources</h3>
+                    <p>Hand-picked courses, tutorials, and learning materials tailored to your specific career goals and learning style.</p>
+                </div>
+                <div class="feature-card glass animate-on-scroll">
+                    <div class="feature-icon">📈</div>
+                    <h3>Progress Tracking</h3>
+                    <p>Monitor your skill development and career readiness with detailed analytics and milestone tracking.</p>
+                </div>
+                <div class="feature-card glass animate-on-scroll">
+                    <div class="feature-icon">🤖</div>
+                    <h3>AI Career Assistant</h3>
+                    <p>24/7 chatbot support to answer questions, provide guidance, and keep you motivated on your journey.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quiz Section -->
+    <section class="section quiz-section" id="quiz-section">
+        <div class="container">
+            <div class="quiz-container glass">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+               
+                <div class="quiz-step active" id="step-1">
+                    <div class="question">
+                        <h3>What type of work environment energizes you most?</h3>
+                        <div class="options">
+                            <div class="option" onclick="selectOption(this, 'collaborative')" data-value="collaborative">
+                                🤝 Collaborative team environment with constant interaction
+                            </div>
+                            <div class="option" onclick="selectOption(this, 'independent')" data-value="independent">
+                                🏠 Independent work with minimal supervision
+                            </div>
+                            <div class="option" onclick="selectOption(this, 'dynamic')" data-value="dynamic">
+                                ⚡ Fast-paced, dynamic environment with variety
+                            </div>
+                            <div class="option" onclick="selectOption(this, 'structured')" data-value="structured">
+                                📋 Structured, organized environment with clear processes
+                            </div>
+                        </div>
+                    </div>
+                </div>
+               
+                <div class="quiz-step" id="step-2">
+                    <div class="question">
+                        <h3>Which activities do you find most engaging?</h3>
+                        <div class="options">
+                            <div class="option" onclick="selectOption(this, 'problem-solving')" data-value="problem-solving">
+                                🧩 Solving complex problems and puzzles
+                            </div>
+                            <div class="option" onclick="selectOption(this, 'creative')" data-value="creative">
+                                🎨 Creating and designing new things
+                            </div>
+                            <div class="option" onclick="selectOption(this, 'helping')" data-value="helping">
+                                🤗 Helping and supporting others
+                            </div>
+                            <div class="option" onclick="selectOption(this, 'analyzing')" data-value="analyzing">
+                                📊 Analyzing data and finding patterns
+                            </div>
+                        </div>
+                    </div>
+                </div>
+               
+                <div class="quiz-step" id="step-3">
+                    <div class="question">
+                        <h3>What's your preferred learning style?</h3>
+                        <div class="options">
+                            <div class="option" onclick="selectOption(this, 'hands-on')" data-value="hands-on">
+                                🔧 Hands-on, learning by doing
+                            </div>
+                            <div class="option" onclick="selectOption(this, 'visual')" data-value="visual">
+                                👁️ Visual learning with diagrams and images
+                            </div>
+                            <div class="option" onclick="selectOption(this, 'theoretical')" data-value="theoretical">
+                                📖 Reading and theoretical understanding
+                            </div>
+                            <div class="option" onclick="selectOption(this, 'discussion')" data-value="discussion">
+                                💬 Group discussions and collaborative learning
+                            </div>
+                        </div>
+                    </div>
+                </div>
+               
+                <div class="quiz-step" id="step-4">
+                    <div class="question">
+                        <h3>How much time can you dedicate to skill development weekly?</h3>
+                        <div class="options">
+                            <div class="option" onclick="selectOption(this, '5-10')" data-value="5-10">
+                                ⏱️ 5-10 hours per week
+                            </div>
+                            <div class="option" onclick="selectOption(this, '10-20')" data-value="10-20">
+                                ⏰ 10-20 hours per week
+                            </div>
+                            <div class="option" onclick="selectOption(this, '20-30')" data-value="20-30">
+                                📅 20-30 hours per week
+                            </div>
+                            <div class="option" onclick="selectOption(this, '30+')" data-value="30+">
+                                🚀 30+ hours per week (full-time focus)
+                            </div>
+                        </div>
+                    </div>
+                </div>
+               
+                <div class="quiz-navigation" style="display: flex; justify-content: space-between; margin-top: 40px;">
+                    <button class="btn btn-secondary" onclick="previousStep()" id="prev-btn" style="display: none;">Previous</button>
+                    <button class="btn btn-primary" onclick="nextStep()" id="next-btn">Next</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboard Section -->
+    <section class="dashboard" id="dashboard">
+        <div class="container">
+            <div class="section-header">
+                <h2>Your Personalized Dashboard</h2>
+                <p>Based on your quiz results, here are your career recommendations</p>
+            </div>
+           
+            <div class="dashboard-grid">
+                <div class="dashboard-main">
+                    <div class="dashboard-card">
+                        <h3>🎯 Your Career Matches</h3>
+                        <div id="career-suggestions">
+                            <!-- Career suggestions will be populated by JavaScript -->
+                        </div>
+                    </div>
+                   
+                    <div class="dashboard-card">
+                        <h3>📊 Skill Gap Analysis</h3>
+                        <div class="chart-container">
+                            <canvas id="skillChart"></canvas>
+                        </div>
+                    </div>
+                   
+                    <div class="dashboard-card">
+                        <h3>📚 Recommended Resources</h3>
+                        <div id="recommended-resources">
+                            <!-- Resources will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+               
+                <div class="dashboard-sidebar">
+                    <div class="dashboard-card">
+                        <h3>💡 Daily Tip</h3>
+                        <p style="color: rgba(255,255,255,0.8);">"The best time to plant a tree was 20 years ago. The second best time is now. Start your career journey today!"</p>
+                    </div>
+                   
+                    <div class="dashboard-card">
+                        <h3>🎖️ Your Progress</h3>
+                        <div style="margin-top: 20px;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                                <span style="color: white;">Career Readiness</span>
+                                <span style="color: var(--accent);">75%</span>
+                            </div>
+                            <div style="background: rgba(255,255,255,0.2); height: 8px; border-radius: 4px;">
+                                <div style="background: linear-gradient(45deg, var(--primary), var(--accent)); height: 100%; width: 75%; border-radius: 4px;"></div>
+                            </div>
+                        </div>
+                    </div>
+                   
+                    <div class="dashboard-card">
+                        <h3>🚀 Quick Actions</h3>
+                        <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 20px;">
+                            <button class="btn btn-primary" style="width: 100%;">View Roadmap</button>
+                            <button class="btn btn-secondary" style="width: 100%;">Take Another Quiz</button>
+                            <button class="btn btn-secondary" style="width: 100%;">Chat with AI</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Global variables
+        let currentStep = 1;
+        let quizAnswers = {};
+        let isLoggedIn = false;
+       
+        // Three.js Scene Setup
+        function initThreeJS() {
+            const container = document.getElementById('threejs-container');
+            const scene = new THREE.Scene();
+            const camera = new THREE.PerspectiveCamera(75, container.offsetWidth / container.offsetHeight, 0.1, 1000);
+            const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+           
+            renderer.setSize(container.offsetWidth, container.offsetHeight);
+            renderer.setClearColor(0x000000, 0);
+            container.appendChild(renderer.domElement);
+           
+            // Create animated geometry
+            const geometry = new THREE.SphereGeometry(1, 32, 32);
+            const material = new THREE.MeshBasicMaterial({
+                color: 0x6366f1,
+                wireframe: true,
+                transparent: true,
+                opacity: 0.6
+            });
+           
+            const sphere = new THREE.Mesh(geometry, material);
+            scene.add(sphere);
+           
+            // Add particles
+            const particleGeometry = new THREE.BufferGeometry();
+            const particleCount = 100;
+            const positions = new Float32Array(particleCount * 3);
+           
+            for (let i = 0; i < particleCount * 3; i++) {
+                positions[i] = (Math.random() - 0.5) * 10;
+            }
+           
+            particleGeometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+            const particleMaterial = new THREE.PointsMaterial({
+                color: 0xec4899,
+                size: 0.05,
+                transparent: true,
+                opacity: 0.6
+            });
+           
+            const particles = new THREE.Points(particleGeometry, particleMaterial);
+            scene.add(particles);
+           
+            camera.position.z = 5;
+           
+            // Animation loop
+            function animate() {
+                requestAnimationFrame(animate);
+               
+                sphere.rotation.x += 0.01;
+                sphere.rotation.y += 0.01;
+                particles.rotation.x -= 0.005;
+                particles.rotation.y -= 0.005;
+               
+                renderer.render(scene, camera);
+            }
+           
+            animate();
+           
+            // Handle resize
+            window.addEventListener('resize', () => {
+                camera.aspect = container.offsetWidth / container.offsetHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(container.offsetWidth, container.offsetHeight);
+            });
+        }
+       
+        // Navigation scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+       
+        // Scroll animations
+        function animateOnScroll() {
+            const elements = document.querySelectorAll('.animate-on-scroll');
+            elements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 150;
+               
+                if (elementTop < window.innerHeight - elementVisible) {
+                    element.classList.add('animated');
+                }
+            });
+        }
+       
+        window.addEventListener('scroll', animateOnScroll);
+       
+        // Quiz Functions
+        function startQuiz() {
+            document.getElementById('hero-section').style.display = 'none';
+            document.getElementById('features').style.display = 'none';
+            document.getElementById('quiz-section').classList.add('active');
+            updateProgress();
+        }
+       
+        function selectOption(element, value) {
+            // Remove previous selection
+            const options = element.parentNode.querySelectorAll('.option');
+            options.forEach(opt => opt.classList.remove('selected'));
+           
+            // Select current option
+            element.classList.add('selected');
+            quizAnswers[`step${currentStep}`] = value;
+           
+            // Enable next button
+            document.getElementById('next-btn').style.opacity = '1';
+            document.getElementById('next-btn').style.pointerEvents = 'all';
+        }
+       
+        function nextStep() {
+            if (!quizAnswers[`step${currentStep}`]) return;
+           
+            if (currentStep < 4) {
+                document.getElementById(`step-${currentStep}`).classList.remove('active');
+                currentStep++;
+                document.getElementById(`step-${currentStep}`).classList.add('active');
+                updateProgress();
+                updateNavigation();
+            } else {
+                finishQuiz();
+            }
+        }
+       
+        function previousStep() {
+            if (currentStep > 1) {
+                document.getElementById(`step-${currentStep}`).classList.remove('active');
+                currentStep--;
+                document.getElementById(`step-${currentStep}`).classList.add('active');
+                updateProgress();
+                updateNavigation();
+            }
+        }
+       
+        function updateProgress() {
+            const progress = (currentStep / 4) * 100;
+            document.getElementById('progress-fill').style.width = progress + '%';
+        }
+       
+        function updateNavigation() {
+            const prevBtn = document.getElementById('prev-btn');
+            const nextBtn = document.getElementById('next-btn');
+           
+            if (currentStep === 1) {
+                prevBtn.style.display = 'none';
+            } else {
+                prevBtn.style.display = 'block';
+            }
+           
+            if (currentStep === 4) {
+                nextBtn.textContent = 'Get Results';
+            } else {
+                nextBtn.textContent = 'Next';
+            }
+           
+            // Reset next button state
+            nextBtn.style.opacity = quizAnswers[`step${currentStep}`] ? '1' : '0.5';
+            nextBtn.style.pointerEvents = quizAnswers[`step${currentStep}`] ? 'all' : 'none';
+        }
+       
+        function finishQuiz() {
+            // Hide quiz section
+            document.getElementById('quiz-section').classList.remove('active');
+           
+            // Show dashboard
+            document.getElementById('dashboard').classList.add('active');
+           
+            // Generate career suggestions based on answers
+            generateCareerSuggestions();
+            generateSkillChart();
+            generateResources();
+           
+            // Update auth buttons to show user is logged in
+            document.getElementById('auth-buttons').innerHTML = `
+                <span style="color: white; margin-right: 15px;">Welcome back!</span>
+                <button class="btn btn-secondary" onclick="logout()">Logout</button>
+            `;
+        }
+       
+        function generateCareerSuggestions() {
+            const container = document.getElementById('career-suggestions');
+            const careers = getCareerRecommendations();
+           
+            container.innerHTML = careers.map(career => `
+                <div class="career-suggestion">
+                    <div class="career-title">${career.title}</div>
+                    <div class="career-match">${career.match}% Match</div>
+                    <p style="color: rgba(255,255,255,0.8); margin-bottom: 15px;">${career.description}</p>
+                    <div class="skill-tags">
+                        ${career.skills.map(skill => `<span class="skill-tag">${skill}</span>`).join('')}
+                    </div>
+                    <div style="margin-top: 20px;">
+                        <button class="btn btn-primary" style="margin-right: 10px;">View Roadmap</button>
+                        <button class="btn btn-secondary">Learn More</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+       
+        function getCareerRecommendations() {
+            const answers = quizAnswers;
+            let careers = [];
+           
+            // Simple rule-based matching logic
+            if (answers.step2 === 'problem-solving' && answers.step3 === 'hands-on') {
+                careers.push({
+                    title: 'Software Developer',
+                    match: 92,
+                    description: 'Build applications, websites, and software solutions that solve real-world problems.',
+                    skills: ['JavaScript', 'Python', 'Problem Solving', 'Logic', 'Creativity']
+                });
+                careers.push({
+                    title: 'Data Scientist',
+                    match: 85,
+                    description: 'Analyze complex data to extract insights and drive business decisions.',
+                    skills: ['Python', 'Statistics', 'Machine Learning', 'SQL', 'Analytics']
+                });
+            } else if (answers.step2 === 'creative' && answers.step1 === 'independent') {
+                careers.push({
+                    title: 'UI/UX Designer',
+                    match: 90,
+                    description: 'Design intuitive and beautiful user interfaces for digital products.',
+                    skills: ['Figma', 'Design Thinking', 'Prototyping', 'User Research', 'Visual Design']
+                });
+                careers.push({
+                    title: 'Digital Marketing Specialist',
+                    match: 82,
+                    description: 'Create engaging campaigns and build brand presence across digital platforms.',
+                    skills: ['Social Media', 'Content Creation', 'SEO', 'Analytics', 'Strategy']
+                });
+            } else if (answers.step2 === 'helping' && answers.step1 === 'collaborative') {
+                careers.push({
+                    title: 'Product Manager',
+                    match: 88,
+                    description: 'Bridge the gap between business needs and technical solutions.',
+                    skills: ['Strategy', 'Communication', 'Leadership', 'Analytics', 'User Research']
+                });
+                careers.push({
+                    title: 'Project Manager',
+                    match: 84,
+                    description: 'Lead teams and coordinate projects to deliver successful outcomes.',
+                    skills: ['Leadership', 'Planning', 'Communication', 'Risk Management', 'Agile']
+                });
+            } else {
+                // Default suggestions
+                careers.push({
+                    title: 'Business Analyst',
+                    match: 80,
+                    description: 'Analyze business processes and recommend improvements for efficiency.',
+                    skills: ['Analysis', 'Communication', 'Problem Solving', 'Documentation', 'Strategy']
+                });
+                careers.push({
+                    title: 'Digital Consultant',
+                    match: 75,
+                    description: 'Help businesses navigate digital transformation and technology adoption.',
+                    skills: ['Consulting', 'Technology', 'Strategy', 'Communication', 'Innovation']
+                });
+            }
+           
+            return careers;
+        }
+       
+        function generateSkillChart() {
+            const ctx = document.getElementById('skillChart').getContext('2d');
+           
+            new Chart(ctx, {
+                type: 'radar',
+                data: {
+                    labels: ['Technical Skills', 'Communication', 'Problem Solving', 'Creativity', 'Leadership', 'Analytics'],
+                    datasets: [{
+                        label: 'Your Current Level',
+                        data: [65, 80, 85, 70, 60, 75],
+                        borderColor: '#6366f1',
+                        backgroundColor: 'rgba(99, 102, 241, 0.2)',
+                        borderWidth: 2,
+                        pointBackgroundColor: '#6366f1'
+                    }, {
+                        label: 'Required Level',
+                        data: [90, 85, 90, 80, 85, 95],
+                        borderColor: '#ec4899',
+                        backgroundColor: 'rgba(236, 72, 153, 0.1)',
+                        borderWidth: 2,
+                        pointBackgroundColor: '#ec4899'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            labels: {
+                                color: 'white'
+                            }
+                        }
+                    },
+                    scales: {
+                        r: {
+                            beginAtZero: true,
+                            max: 100,
+                            ticks: {
+                                color: 'rgba(255, 255, 255, 0.7)'
+                            },
+                            grid: {
+                                color: 'rgba(255, 255, 255, 0.2)'
+                            },
+                            pointLabels: {
+                                color: 'white',
+                                font: {
+                                    size: 12
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+       
+        function generateResources() {
+            const container = document.getElementById('recommended-resources');
+            const resources = [
+                {
+                    title: 'JavaScript Fundamentals',
+                    type: 'Course',
+                    provider: 'FreeCodeCamp',
+                    duration: '6 weeks',
+                    level: 'Beginner'
+                },
+                {
+                    title: 'System Design Interview',
+                    type: 'Book',
+                    provider: 'Alex Xu',
+                    duration: '2 weeks',
+                    level: 'Intermediate'
+                },
+                {
+                    title: 'React Complete Guide',
+                    type: 'Video Series',
+                    provider: 'YouTube',
+                    duration: '4 weeks',
+                    level: 'Intermediate'
+                }
+            ];
+           
+            container.innerHTML = resources.map(resource => `
+                <div style="padding: 20px; background: rgba(255,255,255,0.1); border-radius: 10px; margin-bottom: 15px; border: 1px solid rgba(255,255,255,0.2);">
+                    <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 10px;">
+                        <h4 style="color: white; margin: 0;">${resource.title}</h4>
+                        <span style="background: var(--accent); color: white; padding: 2px 8px; border-radius: 12px; font-size: 0.7rem;">${resource.level}</span>
+                    </div>
+                    <p style="color: rgba(255,255,255,0.7); margin: 5px 0; font-size: 0.9rem;">${resource.type} • ${resource.provider}</p>
+                    <p style="color: rgba(255,255,255,0.6); margin: 5px 0; font-size: 0.8rem;">⏱️ ${resource.duration}</p>
+                    <button class="btn btn-primary" style="margin-top: 10px; padding: 8px 16px; font-size: 0.8rem;">Start Learning</button>
+                </div>
+            `).join('');
+        }
+       
+        // Utility Functions
+        function showLogin() {
+            alert('Login feature coming soon! For now, take the quiz to see your dashboard.');
+        }
+       
+        function showSignup() {
+            alert('Signup feature coming soon! For now, take the quiz to see your dashboard.');
+        }
+       
+        function logout() {
+            // Reset application state
+            currentStep = 1;
+            quizAnswers = {};
+           
+            // Hide dashboard and show hero
+            document.getElementById('dashboard').classList.remove('active');
+            document.getElementById('quiz-section').classList.remove('active');
+            document.getElementById('hero-section').style.display = 'block';
+            document.getElementById('features').style.display = 'block';
+           
+            // Reset auth buttons
+            document.getElementById('auth-buttons').innerHTML = `
+                <a href="#" class="btn btn-secondary" onclick="showLogin()">Login</a>
+                <a href="#" class="btn btn-primary" onclick="showSignup()">Sign Up</a>
+            `;
+           
+            // Reset quiz
+            document.querySelectorAll('.quiz-step').forEach((step, index) => {
+                step.classList.remove('active');
+                if (index === 0) step.classList.add('active');
+            });
+           
+            document.querySelectorAll('.option').forEach(option => {
+                option.classList.remove('selected');
+            });
+           
+            updateProgress();
+            updateNavigation();
+        }
+       
+        function exploreFeatures() {
+            document.getElementById('features').scrollIntoView({ behavior: 'smooth' });
+        }
+       
+        // Initialize everything when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            initThreeJS();
+            animateOnScroll();
+            updateNavigation();
+           
+            // Add some initial GSAP animations
+            gsap.from('.hero-text h1', { duration: 1, y: 50, opacity: 0, delay: 0.5 });
+            gsap.from('.hero-text p', { duration: 1, y: 30, opacity: 0, delay: 0.8 });
+            gsap.from('.hero-buttons', { duration: 1, y: 30, opacity: 0, delay: 1.1 });
+            gsap.from('.hero-visual', { duration: 1, x: 50, opacity: 0, delay: 0.7 });
+           
+            // Animate particles
+            gsap.to('.particle', {
+                duration: 'random(3, 8)',
+                y: 'random(-50, 50)',
+                x: 'random(-30, 30)',
+                rotation: 'random(0, 360)',
+                repeat: -1,
+                yoyo: true,
+                ease: 'sine.inOut',
+                stagger: 0.2
+            });
+           
+            // Animate feature cards on hover
+            document.querySelectorAll('.feature-card').forEach(card => {
+                card.addEventListener('mouseenter', () => {
+                    gsap.to(card, { duration: 0.3, scale: 1.05, rotationY: 5 });
+                });
+               
+                card.addEventListener('mouseleave', () => {
+                    gsap.to(card, { duration: 0.3, scale: 1, rotationY: 0 });
+                });
+            });
+        });
+       
+        // Add smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+       
+        // Add typing effect for hero text
+        function typeWriter(element, text, speed = 50) {
+            let i = 0;
+            element.innerHTML = '';
+           
+            function type() {
+                if (i < text.length) {
+                    element.innerHTML += text.charAt(i);
+                    i++;
+                    setTimeout(type, speed);
+                }
+            }
+           
+            type();
+        }
+       
+        // Enhanced scroll animations with intersection observer
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+       
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animated');
+                   
+                    // Add stagger animation for feature cards
+                    if (entry.target.classList.contains('features-grid')) {
+                        gsap.from(entry.target.children, {
+                            duration: 0.8,
+                            y: 50,
+                            opacity: 0,
+                            stagger: 0.2,
+                            ease: 'power2.out'
+                        });
+                    }
+                }
+            });
+        }, observerOptions);
+       
+        // Observe elements for animation
+        document.querySelectorAll('.animate-on-scroll, .features-grid').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
