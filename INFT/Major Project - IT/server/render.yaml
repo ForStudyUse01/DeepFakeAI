@@ -2,7 +2,7 @@
   - type: web
     name: internai-backend
     runtime: node
-    rootDir: server
+    rootDir: "INFT/Major Project - IT/server"
     buildCommand: npm install && npm run build
     startCommand: npm run start
     plan: free
