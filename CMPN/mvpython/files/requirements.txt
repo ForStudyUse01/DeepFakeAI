@@ -1,0 +1,73 @@
+# requirements.txt
+# Object Counting Robot - Complete Python Dependencies
+
+# ===== CORE DEEP LEARNING =====
+# NOTE: Loosened version pins to support newer Python versions
+torch>=2.0.1
+torchvision>=0.15.2
+torchaudio>=2.0.2
+
+# ===== OBJECT DETECTION =====
+ultralytics==8.0.182
+# NOTE: ONNX packages require CMake and full build toolchain.
+# Commented out to simplify installation for running the main apps.
+# onnx==1.15.0
+# onnxruntime-gpu==1.16.3
+
+# ===== COMPUTER VISION =====
+opencv-python==4.8.1.78
+opencv-contrib-python==4.8.1.78
+
+# ===== TRACKING & OPTIMIZATION =====
+# scipy and scikit-learn commented out to avoid native build issues on Windows.
+# The project tracker now uses a NumPy-only implementation.
+# scipy==1.11.4
+# scikit-learn==1.3.2
+numpy==1.24.3
+
+# ===== DATA PROCESSING =====
+pandas==2.1.3
+matplotlib==3.8.2
+seaborn==0.13.0
+
+# ===== WEB FRAMEWORK (STREAMLIT) =====
+streamlit==1.28.1
+plotly==5.17.0
+
+# ===== WEB FRAMEWORK (FLASK) =====
+flask==3.0.0
+flask-cors==4.0.0
+
+# ===== DATABASE =====
+sqlalchemy==2.0.23
+psycopg2-binary==2.9.9
+
+# ===== ROBOTICS (OPTIONAL) =====
+paho-mqtt==1.7.1
+
+# ===== DEVELOPMENT & TESTING =====
+pytest==7.4.3
+pytest-cov==4.1.0
+black==23.11.0
+flake8==6.1.0
+
+# ===== DOCUMENTATION =====
+jupyter==1.0.0
+notebook==7.0.6
+
+# ===== UTILITIES =====
+python-dotenv==1.0.0
+tqdm==4.66.1
+Pillow==10.0.1
+requests==2.31.0
+
+# ===== LOGGING (OPTIONAL) =====
+python-logging-loki==0.3.2
+
+# ===== GPU OPTIMIZATION (OPTIONAL) =====
+# For NVIDIA GPUs with TensorRT:
+# tensorrt==8.6.0
+# 
+# For NVIDIA GPUs with CUDA:
+# CUDA 11.8 runtime libraries required
+# cuDNN 8.x required

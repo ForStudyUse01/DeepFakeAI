@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Device Lifecycle AI</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-container">
+    <aside class="sidebar">
+      <div>
+        <h2 class="text-gradient logo">
+          <i data-lucide="cpu"></i> SmartLife AI
+        </h2>
+      </div>
+      <nav class="nav-menu" style="display:flex; flex-direction:column; gap:1.5rem; margin-top:2rem;">
+        <a href="#" id="nav-home" onclick="navTo('view-home', 'nav-home')" style="color:var(--accent-primary); text-decoration:none; display:flex; align-items:center; gap:0.75rem; font-weight:500;">
+          <i data-lucide="layout-dashboard"></i> Dashboard
+        </a>
+        <a href="#" id="nav-devices" onclick="navTo('view-devices', 'nav-devices')" style="color:var(--text-secondary); text-decoration:none; display:flex; align-items:center; gap:0.75rem;">
+          <i data-lucide="smartphone"></i> My Devices
+        </a>
+        <a href="#" id="nav-repair" onclick="navTo('view-repair', 'nav-repair')" style="color:var(--text-secondary); text-decoration:none; display:flex; align-items:center; gap:0.75rem;">
+          <i data-lucide="wrench"></i> Repair Master
+        </a>
+        <a href="#" id="nav-trends" onclick="navTo('view-trends', 'nav-trends')" style="color:var(--text-secondary); text-decoration:none; display:flex; align-items:center; gap:0.75rem;">
+          <i data-lucide="shield"></i> Market Trends
+        </a>
+        <a href="#" id="nav-settings" onclick="navTo('view-settings', 'nav-settings')" style="color:var(--text-secondary); text-decoration:none; display:flex; align-items:center; gap:0.75rem;">
+          <i data-lucide="settings"></i> Settings
+        </a>
+      </nav>
+    </aside>
+
+    <main class="main-content">
+      <div id="view-home">
+      <header style="display:flex; justify-content:space-between; align-items:center; margin-bottom:3rem;">
+        <div>
+          <h1 style="font-size:2rem; margin-bottom:0.5rem;">Device Analysis</h1>
+          <p style="color:var(--text-secondary);">Evaluate health, market value, and sustainability.</p>
+        </div>
+        <button id="btnNewAnalysis" class="btn btn-secondary hidden" onclick="location.reload()">
+          Analyze New Device
+        </button>
+      </header>
+
+      <div id="errorBox" class="hidden" style="padding:1rem; background:rgba(239, 68, 68, 0.1); color:var(--danger); border-radius:8px; border:1px solid rgba(239, 68, 68, 0.2); margin-bottom:2rem;"></div>
+
+      <div id="loader" class="loader-container hidden">
+        <div class="spinner"></div>
+        <p style="margin-top:1.5rem; color:var(--text-secondary);">AI Module processing device forensics...</p>
+      </div>
+
+      <div id="uploadSection" class="card animate-fade-in" style="max-width:800px; margin:0 auto;">
+        <div style="display:flex; gap:1rem; margin-bottom:2rem; border-bottom:1px solid var(--border-color); padding-bottom:1rem;">
+          <button id="btnTabUpload" class="btn btn-primary" onclick="showUpload()" style="flex:1;">
+            <i data-lucide="image"></i> AI Image Upload
+          </button>
+          <button id="btnTabManual" class="btn btn-secondary" onclick="showManual()" style="flex:1;">
+            <i data-lucide="smartphone"></i> Manual Entry
+          </button>
+        </div>
+
+        <div id="zoneUpload" class="upload-zone" onclick="document.getElementById('fileInput').click()">
+          <input type="file" id="fileInput" accept="image/*" style="display:none;" onchange="analyzeDevice({})">
+          <i data-lucide="upload-cloud" style="width:64px; height:64px; color:var(--accent-primary); margin-bottom:1rem; opacity:0.8;"></i>
+          <h3 style="font-size:1.5rem; margin-bottom:0.5rem;">Drop device image here</h3>
+          <p style="color:var(--text-secondary);">or click to browse from your computer</p>
+          <p style="margin-top:2rem; font-size:0.9rem; color:var(--text-secondary);">AI will automatically detect the device model, condition, and analyze visible damage.</p>
+        </div>
+
+        <form id="formManual" class="hidden" onsubmit="event.preventDefault(); submitManual();" style="display:flex; flex-direction:column; gap:1.5rem;">
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:1.5rem;">
+            <div style="display:flex; flex-direction:column; gap:0.5rem;">
+              <label style="font-size:0.9rem; color:var(--text-secondary);">Device Type</label>
+              <select id="inputType" style="padding:0.75rem; border-radius:8px; background:var(--bg-secondary); border:1px solid var(--border-color); color:var(--text-primary);"></select>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:0.5rem;">
+              <label style="font-size:0.9rem; color:var(--text-secondary);">Brand</label>
+              <select id="inputBrand" style="padding:0.75rem; border-radius:8px; background:var(--bg-secondary); border:1px solid var(--border-color); color:var(--text-primary);" required></select>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:0.5rem;">
+              <label style="font-size:0.9rem; color:var(--text-secondary);">Model</label>
+              <select id="inputModel" style="padding:0.75rem; border-radius:8px; background:var(--bg-secondary); border:1px solid var(--border-color); color:var(--text-primary);" required></select>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:0.5rem;">
+              <label style="font-size:0.9rem; color:var(--text-secondary);">Estimated Condition</label>
+              <select id="inputCondition" style="padding:0.75rem; border-radius:8px; background:var(--bg-secondary); border:1px solid var(--border-color); color:var(--text-primary);">
+                <option value="Good">Good</option>
+                <option value="Average">Average</option>
+                <option value="Poor">Poor</option>
+              </select>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:0.5rem;">
+              <label style="font-size:0.9rem; color:var(--text-secondary);">Screen Damage</label>
+              <select id="inputScreenDamage" style="padding:0.75rem; border-radius:8px; background:var(--bg-secondary); border:1px solid var(--border-color); color:var(--text-primary);">
+                <option value="No">No</option>
+                <option value="Yes">Yes</option>
+              </select>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:0.5rem;">
+              <label style="font-size:0.9rem; color:var(--text-secondary);">Other Damages</label>
+              <select id="inputOtherDamage" style="padding:0.75rem; border-radius:8px; background:var(--bg-secondary); border:1px solid var(--border-color); color:var(--text-primary);">
+                <option value="None">None</option>
+                <option value="Water Damage">Water Damage</option>
+                <option value="Deep Scratches">Deep Scratches</option>
+                <option value="Broken Camera">Broken Camera</option>
+              </select>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary" style="margin-top:1rem;">Analyze Manual Data</button>
+        </form>
+      </div>
+
+      <!-- Result Dashboard -->
+      <div id="dashboardSection" class="dashboard-grid hidden animate-fade-in">
+        
+        <div class="card" style="grid-column: span 8; display:flex; align-items:center; gap:2rem;">
+          <div class="score-circle" id="scoreCircle">
+            <span id="scoreText"></span>
+          </div>
+          <div>
+            <h2 style="font-size:1.8rem; display:flex; align-items:center; gap:0.5rem;">
+              <i data-lucide="smartphone"></i> <span id="brandModel"></span>
+            </h2>
+            <p style="color:var(--text-secondary); font-size:1.1rem; margin-top:0.25rem;">
+              Type: <span id="devType" style="color:var(--text-primary);"></span> | 
+              Condition: <span id="devCond" style="color:var(--text-primary);"></span>
+            </p>
+            <div id="damageBadges" style="margin-top:1rem; display:flex; gap:0.5rem; flex-wrap:wrap;"></div>
+          </div>
+        </div>
+
+        <!-- Ranked Options List -->
+        <div class="card" style="grid-column: span 5; display:flex; flex-direction:column;">
+          <h3 style="display:flex; align-items:center; gap:0.5rem; margin-bottom:1.5rem;" class="text-gradient">
+            <i data-lucide="list-ordered"></i> Ranked Pathways
+          </h3>
+          <div id="optionsBreakdown" style="display:flex; flex-direction:column;"></div>
+        </div>
+
+        <!-- Explainable AI Highlight -->
+        <div class="card" style="grid-column: span 7; display:flex; flex-direction:column; background:var(--accent-gradient); border:none; box-shadow:0 20px 25px -5px rgba(79, 70, 229, 0.4);">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+            <div style="display:flex; align-items:center; gap:0.5rem; margin-bottom:1rem;">
+              <i data-lucide="brain-circuit" style="color:white; width:28px; height:28px;"></i> 
+              <h3 style="color:white; margin:0; font-size:1.4rem;">AI Rationale</h3>
+            </div>
+            <div style="background:rgba(255,255,255,0.2); padding:0.25rem 0.75rem; border-radius:20px; color:white; font-size:0.85rem; font-weight:600; display:flex; align-items:center; gap:0.25rem;">
+              <i data-lucide="target" style="width:14px; height:14px;"></i> <span id="aiConfidence" class="number-counter"></span>% Confidence
+            </div>
+          </div>
+          
+          <div style="background:rgba(255,255,255,0.1); border-radius:12px; padding:1.5rem; flex:1; display:flex; flex-direction:column; justify-content:center;">
+            <h2 id="bestOptionText" style="font-size:2.5rem; font-weight:800; color:white; letter-spacing:-0.02em; margin-bottom:0.5rem;"></h2>
+            <p id="aiExplanation" style="color:rgba(255,255,255,0.9); font-size:1.1rem; line-height:1.6;"></p>
+          </div>
+        </div>
+
+        <!-- Chart -->
+        <div class="card" style="grid-column: span 12;">
+          <h3 style="display:flex; align-items:center; gap:0.5rem; margin-bottom:1.5rem;" class="text-gradient">
+            <i data-lucide="bar-chart-3"></i> Valuation Projection
+          </h3>
+          <div style="height:300px; width:100%;">
+            <canvas id="marketChart"></canvas>
+          </div>
+        </div>
+
+        <div class="card" style="grid-column: span 12; display:flex; flex-direction:column;">
+          <h3 style="display:flex; align-items:center; gap:0.5rem; margin-bottom:1rem;" class="text-gradient">
+            <i data-lucide="leaf"></i> Eco & E-Waste Impact
+          </h3>
+          
+          <div style="background:linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(16, 185, 129, 0.02)); padding:1.5rem; border-radius:12px; border:1px solid rgba(16, 185, 129, 0.2); margin-bottom:1.5rem;">
+            <div style="display:flex; align-items:center; gap:1rem;">
+              <div style="width:48px; height:48px; border-radius:50%; background:rgba(16, 185, 129, 0.2); display:flex; align-items:center; justify-content:center;">
+                <i data-lucide="leaf" style="color:#10b981;"></i>
+              </div>
+              <div>
+                <div id="susCo2" style="font-size:1.5rem; font-weight:700; color:#10b981;"></div>
+                <div style="font-size:0.9rem; color:var(--text-secondary);">CO2 Emissions Saved by Reusing</div>
+              </div>
+            </div>
+          </div>
+
+          <h4 style="margin-bottom:1rem; color:var(--text-secondary); font-size:0.9rem; display:flex; align-items:center; gap:0.5rem;">
+            <i data-lucide="info" style="width:16px; height:16px;"></i> Device Scrap Metal Value
+          </h4>
+          
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
+            <div style="padding:1rem; background:rgba(0,0,0,0.03); border-radius:8px;">
+              <div style="font-size:0.85rem; color:#d97706;">Gold Content</div>
+              <div id="susGold" style="font-size:1.2rem; font-weight:600;"></div>
+            </div>
+            <div style="padding:1rem; background:rgba(0,0,0,0.03); border-radius:8px;">
+              <div style="font-size:0.85rem; color:#64748b;">Silver Content</div>
+              <div id="susSilver" style="font-size:1.2rem; font-weight:600;"></div>
+            </div>
+            <div style="padding:1rem; background:rgba(0,0,0,0.03); border-radius:8px;">
+              <div style="font-size:0.85rem; color:#b45309;">Copper Content</div>
+              <div id="susCopper" style="font-size:1.2rem; font-weight:600;"></div>
+            </div>
+            <div style="padding:1rem; background:rgba(99, 102, 241, 0.1); border-radius:8px; border:1px solid rgba(99, 102, 241, 0.2);">
+              <div style="font-size:0.85rem; color:var(--accent-primary);">Total Metal Value</div>
+              <div id="susTotal" style="font-size:1.2rem; font-weight:600; color:var(--accent-primary);"></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      </div>
+
+      <div id="view-devices" class="hidden">
+        <h2 style="font-size:2rem; margin-bottom:1rem;">My Devices</h2>
+        <div class="card"><p style="color:var(--text-secondary);">Your saved devices will appear here.</p></div>
+      </div>
+      
+      <!-- REPAIR MASTER PAGE -->
+      <div id="view-repair" class="hidden">
+        <h2 style="font-size:2rem; margin-bottom:1.5rem; display:flex; align-items:center; gap:0.5rem;"><i data-lucide="wrench"></i> Repair Master</h2>
+        <div class="dashboard-grid">
+          
+          <div class="card" style="grid-column: span 5; display:flex; flex-direction:column;">
+            <h3 class="text-gradient" style="margin-bottom:1rem;">Device Context</h3>
+            <div style="background:rgba(0,0,0,0.03); padding:1rem; border-radius:8px; border:1px solid var(--border-color); margin-bottom:1.5rem;">
+              <div id="repairContextDevice" style="font-size:1.2rem; font-weight:700;">No Device Selected</div>
+              <div id="repairContextCondition" style="color:var(--text-secondary); font-size:0.9rem; margin-top:0.25rem;">Run an analysis first to unlock AI Chat.</div>
+              <div id="repairContextDamages" style="display:flex; flex-wrap:wrap; gap:0.5rem; margin-top:0.75rem;"></div>
+            </div>
+
+            <h3 class="text-gradient" style="margin-bottom:1rem;">Base Repair Estimates</h3>
+            <div style="display:flex; flex-direction:column; gap:0.75rem; margin-bottom:1.5rem;">
+              <div style="display:flex; justify-content:space-between; padding:0.75rem; border-bottom:1px solid var(--border-color);">
+                <span style="color:var(--text-secondary);">Difficulty</span>
+                <span id="repDiff" style="font-weight:600;">-</span>
+              </div>
+              <div style="display:flex; justify-content:space-between; padding:0.75rem; border-bottom:1px solid var(--border-color);">
+                <span style="color:var(--text-secondary);">Time Estimate</span>
+                <span id="repTime" style="font-weight:600;">-</span>
+              </div>
+              <div style="display:flex; justify-content:space-between; padding:0.75rem; border-bottom:1px solid var(--border-color);">
+                <span style="color:var(--text-secondary);">Base Cost</span>
+                <span id="repCost" style="font-weight:600;">-</span>
+              </div>
+            </div>
+            
+            <div id="partsContainer" class="hidden">
+              <h4 style="margin-bottom:0.75rem; color:var(--text-secondary); font-size:0.9rem;">Recommended OEM Parts:</h4>
+              <div id="partsList" style="display:flex; flex-direction:column; gap:0.5rem;"></div>
+            </div>
+          </div>
+
+          <div class="card" style="grid-column: span 7; display:flex; flex-direction:column; padding:0; overflow:hidden;">
+            <div style="background:var(--bg-secondary); padding:1.5rem; border-bottom:1px solid var(--border-color);">
+              <h3 style="display:flex; align-items:center; gap:0.5rem;"><i data-lucide="bot" style="color:var(--accent-primary);"></i> AI Repair Technician</h3>
+              <p style="color:var(--text-secondary); font-size:0.9rem; margin-top:0.25rem;">Context-aware diagnostic guidance.</p>
+            </div>
+            
+            <div id="chatHistory" style="flex:1; min-height:400px; max-height:400px; overflow-y:auto; padding:1.5rem; display:flex; flex-direction:column; gap:1rem; background:rgba(0,0,0,0.01);">
+              <div class="chat-bubble server"><p>Welcome! Once you analyze a device, ask me for specific repair instructions and I will evaluate your exact context.</p></div>
+            </div>
+
+            <form onsubmit="event.preventDefault(); sendChatMessage();" style="padding:1rem; background:var(--bg-secondary); border-top:1px solid var(--border-color); display:flex; gap:0.5rem;">
+              <input type="text" id="chatInput" placeholder="E.g. How do I fix the screen?" autocomplete="off" style="flex:1; padding:0.75rem 1rem; border:1px solid var(--border-color); border-radius:8px; outline:none;" disabled>
+              <button type="submit" id="chatBtn" class="btn btn-primary" style="padding:0.75rem 1.5rem;" disabled><i data-lucide="send"></i></button>
+            </form>
+          </div>
+          
+        </div>
+      </div>
+      <div id="view-trends" class="hidden">
+        <h2 style="font-size:2rem; margin-bottom:1.5rem;">Market Trends & Insights</h2>
+        
+        <div class="dashboard-grid">
+          <!-- Metric Cards -->
+          <div class="card" style="grid-column: span 4; display:flex; flex-direction:column; justify-content:center;">
+            <div style="font-size:0.9rem; color:var(--text-secondary); margin-bottom:0.5rem; display:flex; align-items:center; gap:0.5rem;">
+              <i data-lucide="trending-up" style="color:var(--accent-primary);"></i> Average Resale Value
+            </div>
+            <div style="font-size:1.8rem; font-weight:700;">₹34,550</div>
+            <div style="font-size:0.85rem; color:var(--success); margin-top:0.25rem;">+4.2% this month</div>
+          </div>
+          
+          <div class="card" style="grid-column: span 4; display:flex; flex-direction:column; justify-content:center;">
+            <div style="font-size:0.9rem; color:var(--text-secondary); margin-bottom:0.5rem; display:flex; align-items:center; gap:0.5rem;">
+              <i data-lucide="leaf" style="color:#10b981;"></i> E-Waste Saved Globally
+            </div>
+            <div style="font-size:1.8rem; font-weight:700;">2,450 kg</div>
+            <div style="font-size:0.85rem; color:var(--success); margin-top:0.25rem;">+12% vs last year</div>
+          </div>
+
+          <div class="card" style="grid-column: span 4; display:flex; flex-direction:column; justify-content:center;">
+            <div style="font-size:0.9rem; color:var(--text-secondary); margin-bottom:0.5rem; display:flex; align-items:center; gap:0.5rem;">
+              <i data-lucide="smartphone" style="color:#f59e0b;"></i> Top Resold Model
+            </div>
+            <div style="font-size:1.5rem; font-weight:700;">iPhone 13 Pro</div>
+            <div style="font-size:0.85rem; color:var(--text-secondary); margin-top:0.25rem;">14% of absolute volume</div>
+          </div>
+
+          <!-- Chart Area -->
+          <div class="card" style="grid-column: span 12;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem;">
+              <h3 class="text-gradient">Depreciation Tracking</h3>
+              <div style="display:flex; gap:1rem;">
+                <select id="trendDeviceType" style="padding:0.5rem; border-radius:8px; background:var(--bg-secondary); border:1px solid var(--border-color); color:var(--text-primary);"></select>
+                <select id="trendBrand" style="padding:0.5rem; border-radius:8px; background:var(--bg-secondary); border:1px solid var(--border-color); color:var(--text-primary);"></select>
+                <select id="trendModel" style="padding:0.5rem; border-radius:8px; background:var(--bg-secondary); border:1px solid var(--border-color); color:var(--text-primary);"></select>
+              </div>
+            </div>
+            <div style="height:400px; width:100%;">
+              <canvas id="trendsChart"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div id="view-settings" class="hidden">
+        <h2 style="font-size:2rem; margin-bottom:1rem;">Settings</h2>
+        <div class="card"><p style="color:var(--text-secondary);">Account and application settings will appear here.</p></div>
+      </div>
+
+    </main>
+  </div>
+  
+  <script src="app.js"></script>
+</body>
+</html>

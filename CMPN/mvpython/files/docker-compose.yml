@@ -1,0 +1,78 @@
+# docker-compose.yml
+# Object Counting Robot - Docker Compose Configuration
+# Supports GPU and volume mounting
+
+version: '3.8'
+
+services:
+  object-counter:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: object-counter:latest
+    container_name: object-counter-main
+    
+    # GPU support
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    
+    # Port mapping
+    ports:
+      - "8501:8501"  # Streamlit dashboard
+    
+    # Volume mounts
+    volumes:
+      - ./data:/app/data
+      - ./outputs:/app/outputs
+      - ./models:/app/models
+      - ./logs:/app/logs
+    
+    # Environment variables
+    environment:
+      - PYTHONUNBUFFERED=1
+      - CUDA_VISIBLE_DEVICES=0
+    
+    # Restart policy
+    restart: unless-stopped
+    
+    # Logging
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  # Optional: Database service for logging counts
+  postgres:
+    image: postgres:15-alpine
+    container_name: object-counter-db
+    environment:
+      POSTGRES_DB: counting
+      POSTGRES_USER: counter
+      POSTGRES_PASSWORD: secure_password
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    restart: unless-stopped
+
+  # Optional: Redis for caching
+  redis:
+    image: redis:7-alpine
+    container_name: object-counter-cache
+    ports:
+      - "6379:6379"
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+
+# Build: docker-compose build
+# Start: docker-compose up -d
+# Logs: docker-compose logs -f object-counter
+# Stop: docker-compose down
